@@ -34,7 +34,7 @@ jobs:
 
       - name: Extract updated project
         run: |
-          unzip -q level-up-translator-tv-phase1.zip -d extracted
+          unzip -q level-up-translator-tv-phase1-fixed.zip -d extracted
           test -f extracted/android-project/settings.gradle.kts
           test -f extracted/android-project/tv-receiver/build.gradle.kts
 
