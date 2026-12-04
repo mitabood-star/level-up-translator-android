@@ -1,0 +1,1034 @@
+From 5f5a80bd0e6db8dad3eb8b87bc2d44463c4ca722 Mon Sep 17 00:00:00 2001
+From: LEVEL UP <levelup@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 23:10:07 +0300
+Subject: [PATCH] Rebrand app to LEVEL UP Translator
+
+---
+ app/src/main/res/values-ar/strings.xml        | 6 +++---
+ app/src/main/res/values-b+zh+Hans/strings.xml | 6 +++---
+ app/src/main/res/values-b+zh+Hant/strings.xml | 6 +++---
+ app/src/main/res/values-bn/strings.xml        | 6 +++---
+ app/src/main/res/values-cs/strings.xml        | 6 +++---
+ app/src/main/res/values-de/strings.xml        | 6 +++---
+ app/src/main/res/values-el/strings.xml        | 6 +++---
+ app/src/main/res/values-es-rMX/strings.xml    | 6 +++---
+ app/src/main/res/values-es/strings.xml        | 6 +++---
+ app/src/main/res/values-fa/strings.xml        | 6 +++---
+ app/src/main/res/values-fil/strings.xml       | 6 +++---
+ app/src/main/res/values-fr/strings.xml        | 6 +++---
+ app/src/main/res/values-hi/strings.xml        | 6 +++---
+ app/src/main/res/values-in/strings.xml        | 6 +++---
+ app/src/main/res/values-it/strings.xml        | 6 +++---
+ app/src/main/res/values-ja/strings.xml        | 6 +++---
+ app/src/main/res/values-ko/strings.xml        | 6 +++---
+ app/src/main/res/values-mr/strings.xml        | 6 +++---
+ app/src/main/res/values-ms/strings.xml        | 6 +++---
+ app/src/main/res/values-nl/strings.xml        | 6 +++---
+ app/src/main/res/values-pl/strings.xml        | 6 +++---
+ app/src/main/res/values-pt-rBR/strings.xml    | 6 +++---
+ app/src/main/res/values-ro/strings.xml        | 6 +++---
+ app/src/main/res/values-ru/strings.xml        | 6 +++---
+ app/src/main/res/values-sw/strings.xml        | 6 +++---
+ app/src/main/res/values-ta/strings.xml        | 6 +++---
+ app/src/main/res/values-te/strings.xml        | 6 +++---
+ app/src/main/res/values-th/strings.xml        | 6 +++---
+ app/src/main/res/values-tr/strings.xml        | 6 +++---
+ app/src/main/res/values-uk/strings.xml        | 6 +++---
+ app/src/main/res/values-ur/strings.xml        | 6 +++---
+ app/src/main/res/values-vi/strings.xml        | 6 +++---
+ app/src/main/res/values/strings.xml           | 6 +++---
+ 33 files changed, 99 insertions(+), 99 deletions(-)
+
+diff --git a/app/src/main/res/values-ar/strings.xml b/app/src/main/res/values-ar/strings.xml
+index 31c7d5d..3ffff2b 100644
+--- a/app/src/main/res/values-ar/strings.xml
++++ b/app/src/main/res/values-ar/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">لغة التطبيق</string>
+     <string name="phone_language">لغة الهاتف</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">قُرئ %1$d إطارًا (%2$s)</string>
+ 
+     <string name="step_tv">2. اربط شاشة</string>
+-    <string name="tv_hint">افتح VI Translator على الشاشة (Android TV أو LG أو Samsung): يظهر رمز من 6 أرقام.</string>
++    <string name="tv_hint">افتح LEVEL UP Translator على الشاشة (Android TV أو LG أو Samsung): يظهر رمز من 6 أرقام.</string>
+     <string name="tv_none">لا توجد شاشة مربوطة بعد.</string>
+     <string name="tv_find">ابحث عن الشاشات</string>
+     <string name="tv_found_none">لم يُعثر على شاشة: هل تطبيق الشاشة مفتوح وعلى الشبكة نفسها؟ يمكنك كتابة عنوانها.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">الترجمة إلى</string>
+ 
+     <string name="step_start">4. الترجمة</string>
+-    <string name="keep_open_hint">أبقِ VI Translator مفتوحًا أثناء اللعب (مع PS5 يمكن إطفاء الشاشة).</string>
++    <string name="keep_open_hint">أبقِ LEVEL UP Translator مفتوحًا أثناء اللعب (مع PS5 يمكن إطفاء الشاشة).</string>
+     <string name="start">ابدأ الترجمة</string>
+     <string name="stop">أوقف</string>
+     <string name="choose_console">اختر جهازك أولًا.</string>
+diff --git a/app/src/main/res/values-b+zh+Hans/strings.xml b/app/src/main/res/values-b+zh+Hans/strings.xml
+index bfc72a5..b3b7d42 100644
+--- a/app/src/main/res/values-b+zh+Hans/strings.xml
++++ b/app/src/main/res/values-b+zh+Hans/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">界面语言</string>
+     <string name="phone_language">跟随手机</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">已读取 %1$d 帧（%2$s）</string>
+ 
+     <string name="step_tv">2. 连接电视</string>
+-    <string name="tv_hint">在电视（Android TV、LG 或 Samsung）上打开 VI Translator：它会显示一个 6 位数代码。</string>
++    <string name="tv_hint">在电视（Android TV、LG 或 Samsung）上打开 LEVEL UP Translator：它会显示一个 6 位数代码。</string>
+     <string name="tv_none">尚未连接电视。</string>
+     <string name="tv_find">查找电视</string>
+     <string name="tv_found_none">未找到电视：电视应用是否已打开并在同一网络中？你可以输入它的地址。</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">翻译为</string>
+ 
+     <string name="step_start">4. 翻译</string>
+-    <string name="keep_open_hint">游戏时请保持 VI Translator 打开（使用 PS5 时可以熄屏）。</string>
++    <string name="keep_open_hint">游戏时请保持 LEVEL UP Translator 打开（使用 PS5 时可以熄屏）。</string>
+     <string name="start">开始翻译</string>
+     <string name="stop">停止</string>
+     <string name="choose_console">请先选择你的主机。</string>
+diff --git a/app/src/main/res/values-b+zh+Hant/strings.xml b/app/src/main/res/values-b+zh+Hant/strings.xml
+index 3998170..b48ec7e 100644
+--- a/app/src/main/res/values-b+zh+Hant/strings.xml
++++ b/app/src/main/res/values-b+zh+Hant/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">介面語言</string>
+     <string name="phone_language">跟隨手機</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">已讀取 %1$d 個影格（%2$s）</string>
+ 
+     <string name="step_tv">2. 連線電視</string>
+-    <string name="tv_hint">在電視（Android TV、LG 或 Samsung）上開啟 VI Translator：它會顯示一組 6 位數代碼。</string>
++    <string name="tv_hint">在電視（Android TV、LG 或 Samsung）上開啟 LEVEL UP Translator：它會顯示一組 6 位數代碼。</string>
+     <string name="tv_none">尚未連線電視。</string>
+     <string name="tv_find">尋找電視</string>
+     <string name="tv_found_none">找不到電視：電視應用程式是否已開啟並在同一網路中？你可以輸入它的位址。</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">翻譯為</string>
+ 
+     <string name="step_start">4. 翻譯</string>
+-    <string name="keep_open_hint">遊玩時請保持 VI Translator 開啟（使用 PS5 時可以關閉螢幕）。</string>
++    <string name="keep_open_hint">遊玩時請保持 LEVEL UP Translator 開啟（使用 PS5 時可以關閉螢幕）。</string>
+     <string name="start">開始翻譯</string>
+     <string name="stop">停止</string>
+     <string name="choose_console">請先選擇你的主機。</string>
+diff --git a/app/src/main/res/values-bn/strings.xml b/app/src/main/res/values-bn/strings.xml
+index 7756da0..0738028 100644
+--- a/app/src/main/res/values-bn/strings.xml
++++ b/app/src/main/res/values-bn/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">অ্যাপের ভাষা</string>
+     <string name="phone_language">ফোনের ভাষা</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d ফ্রেম পড়া হয়েছে (%2$s)</string>
+ 
+     <string name="step_tv">2. একটি টিভি সংযুক্ত করুন</string>
+-    <string name="tv_hint">টিভিতে VI Translator খুলুন (Android TV, LG বা Samsung): এটি একটি 6 সংখ্যার কোড দেখায়।</string>
++    <string name="tv_hint">টিভিতে LEVEL UP Translator খুলুন (Android TV, LG বা Samsung): এটি একটি 6 সংখ্যার কোড দেখায়।</string>
+     <string name="tv_none">এখনও কোনো টিভি সংযুক্ত নেই।</string>
+     <string name="tv_find">টিভি খুঁজুন</string>
+     <string name="tv_found_none">কোনো টিভি পাওয়া যায়নি: টিভি অ্যাপ কি খোলা এবং একই নেটওয়ার্কে আছে? আপনি এর ঠিকানা লিখতে পারেন।</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">যে ভাষায় অনুবাদ</string>
+ 
+     <string name="step_start">4. অনুবাদ</string>
+-    <string name="keep_open_hint">খেলার সময় VI Translator খোলা রাখুন (PS5-এর সাথে স্ক্রিন বন্ধ থাকতে পারে)।</string>
++    <string name="keep_open_hint">খেলার সময় LEVEL UP Translator খোলা রাখুন (PS5-এর সাথে স্ক্রিন বন্ধ থাকতে পারে)।</string>
+     <string name="start">অনুবাদ শুরু করুন</string>
+     <string name="stop">থামান</string>
+     <string name="choose_console">আগে আপনার কনসোল বেছে নিন।</string>
+diff --git a/app/src/main/res/values-cs/strings.xml b/app/src/main/res/values-cs/strings.xml
+index 7ab5aac..132f72f 100644
+--- a/app/src/main/res/values-cs/strings.xml
++++ b/app/src/main/res/values-cs/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Jazyk aplikace</string>
+     <string name="phone_language">Podle telefonu</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Přečteno snímků: %1$d (%2$s)</string>
+ 
+     <string name="step_tv">2. Připojit televizi</string>
+-    <string name="tv_hint">Otevřete VI Translator na televizi (Android TV, LG nebo Samsung): zobrazí 6místný kód.</string>
++    <string name="tv_hint">Otevřete LEVEL UP Translator na televizi (Android TV, LG nebo Samsung): zobrazí 6místný kód.</string>
+     <string name="tv_none">Zatím není připojena žádná televize.</string>
+     <string name="tv_find">Najít televize</string>
+     <string name="tv_found_none">Nebyla nalezena žádná televize: je aplikace na televizi otevřená a ve stejné síti? Adresu můžete zadat ručně.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Přeložit do</string>
+ 
+     <string name="step_start">4. Překlad</string>
+-    <string name="keep_open_hint">Během hraní nechte VI Translator otevřený (s PS5 může být obrazovka vypnutá).</string>
++    <string name="keep_open_hint">Během hraní nechte LEVEL UP Translator otevřený (s PS5 může být obrazovka vypnutá).</string>
+     <string name="start">Spustit překlad</string>
+     <string name="stop">Zastavit</string>
+     <string name="choose_console">Nejprve vyberte konzoli.</string>
+diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
+index c28dffa..16939aa 100644
+--- a/app/src/main/res/values-de/strings.xml
++++ b/app/src/main/res/values-de/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">App-Sprache</string>
+     <string name="phone_language">Die des Handys</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d Bilder gelesen (%2$s)</string>
+ 
+     <string name="step_tv">2. Fernseher verbinden</string>
+-    <string name="tv_hint">Öffnen Sie VI Translator auf dem Fernseher (Android TV, LG oder Samsung): Er zeigt einen 6-stelligen Code.</string>
++    <string name="tv_hint">Öffnen Sie LEVEL UP Translator auf dem Fernseher (Android TV, LG oder Samsung): Er zeigt einen 6-stelligen Code.</string>
+     <string name="tv_none">Noch kein Fernseher verbunden.</string>
+     <string name="tv_find">Fernseher suchen</string>
+     <string name="tv_found_none">Kein Fernseher gefunden: Ist die TV-App geöffnet und im selben Netzwerk? Sie können seine Adresse eingeben.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Übersetzen in</string>
+ 
+     <string name="step_start">4. Übersetzen</string>
+-    <string name="keep_open_hint">Lassen Sie VI Translator beim Spielen geöffnet (mit einer PS5 darf der Bildschirm aus sein).</string>
++    <string name="keep_open_hint">Lassen Sie LEVEL UP Translator beim Spielen geöffnet (mit einer PS5 darf der Bildschirm aus sein).</string>
+     <string name="start">Übersetzung starten</string>
+     <string name="stop">Stopp</string>
+     <string name="choose_console">Wählen Sie zuerst Ihre Konsole.</string>
+diff --git a/app/src/main/res/values-el/strings.xml b/app/src/main/res/values-el/strings.xml
+index e88ef74..f649e33 100644
+--- a/app/src/main/res/values-el/strings.xml
++++ b/app/src/main/res/values-el/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Γλώσσα εφαρμογής</string>
+     <string name="phone_language">Του τηλεφώνου</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Διαβάστηκαν %1$d καρέ (%2$s)</string>
+ 
+     <string name="step_tv">2. Σύνδεση τηλεόρασης</string>
+-    <string name="tv_hint">Ανοίξτε το VI Translator στην τηλεόραση (Android TV, LG ή Samsung): δείχνει έναν κωδικό 6 ψηφίων.</string>
++    <string name="tv_hint">Ανοίξτε το LEVEL UP Translator στην τηλεόραση (Android TV, LG ή Samsung): δείχνει έναν κωδικό 6 ψηφίων.</string>
+     <string name="tv_none">Δεν έχει συνδεθεί ακόμη τηλεόραση.</string>
+     <string name="tv_find">Εύρεση τηλεοράσεων</string>
+     <string name="tv_found_none">Δεν βρέθηκε τηλεόραση: είναι ανοιχτή η εφαρμογή της τηλεόρασης και στο ίδιο δίκτυο; Μπορείτε να πληκτρολογήσετε τη διεύθυνσή της.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Μετάφραση σε</string>
+ 
+     <string name="step_start">4. Μετάφραση</string>
+-    <string name="keep_open_hint">Κρατήστε το VI Translator ανοιχτό όσο παίζετε (με PS5 η οθόνη μπορεί να είναι σβηστή).</string>
++    <string name="keep_open_hint">Κρατήστε το LEVEL UP Translator ανοιχτό όσο παίζετε (με PS5 η οθόνη μπορεί να είναι σβηστή).</string>
+     <string name="start">Έναρξη μετάφρασης</string>
+     <string name="stop">Διακοπή</string>
+     <string name="choose_console">Επιλέξτε πρώτα την κονσόλα σας.</string>
+diff --git a/app/src/main/res/values-es-rMX/strings.xml b/app/src/main/res/values-es-rMX/strings.xml
+index 6ab3bb1..ea3c976 100644
+--- a/app/src/main/res/values-es-rMX/strings.xml
++++ b/app/src/main/res/values-es-rMX/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Idioma de la app</string>
+     <string name="phone_language">El del teléfono</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d cuadros leídos (%2$s)</string>
+ 
+     <string name="step_tv">2. Conectar una TV</string>
+-    <string name="tv_hint">Abre VI Translator en la TV (Android TV, LG o Samsung): muestra un código de 6 dígitos.</string>
++    <string name="tv_hint">Abre LEVEL UP Translator en la TV (Android TV, LG o Samsung): muestra un código de 6 dígitos.</string>
+     <string name="tv_none">Todavía no hay ninguna TV conectada.</string>
+     <string name="tv_find">Buscar TV</string>
+     <string name="tv_found_none">No se encontró ninguna TV: ¿está abierta la app de la TV y en la misma red? Puedes escribir su dirección.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Traducir a</string>
+ 
+     <string name="step_start">4. Traducir</string>
+-    <string name="keep_open_hint">Mantén VI Translator abierta mientras juegas (con una PS5 la pantalla puede estar apagada).</string>
++    <string name="keep_open_hint">Mantén LEVEL UP Translator abierta mientras juegas (con una PS5 la pantalla puede estar apagada).</string>
+     <string name="start">Empezar a traducir</string>
+     <string name="stop">Detener</string>
+     <string name="choose_console">Primero elige tu consola.</string>
+diff --git a/app/src/main/res/values-es/strings.xml b/app/src/main/res/values-es/strings.xml
+index 1a7a96b..cd7f9e5 100644
+--- a/app/src/main/res/values-es/strings.xml
++++ b/app/src/main/res/values-es/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Idioma de la aplicación</string>
+     <string name="phone_language">El del móvil</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d fotogramas leídos (%2$s)</string>
+ 
+     <string name="step_tv">2. Conectar una tele</string>
+-    <string name="tv_hint">Abre VI Translator en la tele (Android TV, LG o Samsung): muestra un código de 6 dígitos.</string>
++    <string name="tv_hint">Abre LEVEL UP Translator en la tele (Android TV, LG o Samsung): muestra un código de 6 dígitos.</string>
+     <string name="tv_none">Aún no hay ninguna tele conectada.</string>
+     <string name="tv_find">Buscar teles</string>
+     <string name="tv_found_none">No se ha encontrado ninguna tele: ¿está abierta la aplicación de la tele y en la misma red? Puedes escribir su dirección.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Traducir a</string>
+ 
+     <string name="step_start">4. Traducir</string>
+-    <string name="keep_open_hint">Mantén VI Translator abierta mientras juegas (con una PS5 la pantalla puede estar apagada).</string>
++    <string name="keep_open_hint">Mantén LEVEL UP Translator abierta mientras juegas (con una PS5 la pantalla puede estar apagada).</string>
+     <string name="start">Empezar a traducir</string>
+     <string name="stop">Detener</string>
+     <string name="choose_console">Primero elige tu consola.</string>
+diff --git a/app/src/main/res/values-fa/strings.xml b/app/src/main/res/values-fa/strings.xml
+index 5f9b34e..93fbd42 100644
+--- a/app/src/main/res/values-fa/strings.xml
++++ b/app/src/main/res/values-fa/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">زبان برنامه</string>
+     <string name="phone_language">زبان گوشی</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d فریم خوانده شد (%2$s)</string>
+ 
+     <string name="step_tv">2. اتصال یک تلویزیون</string>
+-    <string name="tv_hint">VI Translator را روی تلویزیون باز کنید (Android TV، LG یا Samsung): یک کد شش‌رقمی نشان می‌دهد.</string>
++    <string name="tv_hint">LEVEL UP Translator را روی تلویزیون باز کنید (Android TV، LG یا Samsung): یک کد شش‌رقمی نشان می‌دهد.</string>
+     <string name="tv_none">هنوز تلویزیونی متصل نیست.</string>
+     <string name="tv_find">پیدا کردن تلویزیون‌ها</string>
+     <string name="tv_found_none">تلویزیونی پیدا نشد: آیا برنامهٔ تلویزیون باز و در همان شبکه است؟ می‌توانید نشانی آن را تایپ کنید.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">ترجمه به</string>
+ 
+     <string name="step_start">4. ترجمه</string>
+-    <string name="keep_open_hint">هنگام بازی VI Translator را باز نگه دارید (با PS5 صفحه می‌تواند خاموش باشد).</string>
++    <string name="keep_open_hint">هنگام بازی LEVEL UP Translator را باز نگه دارید (با PS5 صفحه می‌تواند خاموش باشد).</string>
+     <string name="start">شروع ترجمه</string>
+     <string name="stop">توقف</string>
+     <string name="choose_console">ابتدا کنسول خود را انتخاب کنید.</string>
+diff --git a/app/src/main/res/values-fil/strings.xml b/app/src/main/res/values-fil/strings.xml
+index 3cfd9c3..93328ab 100644
+--- a/app/src/main/res/values-fil/strings.xml
++++ b/app/src/main/res/values-fil/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Wika ng app</string>
+     <string name="phone_language">Gaya ng telepono</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Nabasa ang %1$d frame (%2$s)</string>
+ 
+     <string name="step_tv">2. Magkonekta ng TV</string>
+-    <string name="tv_hint">Buksan ang VI Translator sa TV (Android TV, LG o Samsung): magpapakita ito ng 6-digit na code.</string>
++    <string name="tv_hint">Buksan ang LEVEL UP Translator sa TV (Android TV, LG o Samsung): magpapakita ito ng 6-digit na code.</string>
+     <string name="tv_none">Wala pang nakakonektang TV.</string>
+     <string name="tv_find">Maghanap ng mga TV</string>
+     <string name="tv_found_none">Walang nakitang TV: bukas ba ang TV app at nasa parehong network? Puwede mong i-type ang address nito.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Isalin sa</string>
+ 
+     <string name="step_start">4. Magsalin</string>
+-    <string name="keep_open_hint">Panatilihing bukas ang VI Translator habang naglalaro (sa PS5, puwedeng naka-off ang screen).</string>
++    <string name="keep_open_hint">Panatilihing bukas ang LEVEL UP Translator habang naglalaro (sa PS5, puwedeng naka-off ang screen).</string>
+     <string name="start">Simulan ang pagsasalin</string>
+     <string name="stop">Ihinto</string>
+     <string name="choose_console">Piliin muna ang console mo.</string>
+diff --git a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
+index 41939db..a5b0b7d 100644
+--- a/app/src/main/res/values-fr/strings.xml
++++ b/app/src/main/res/values-fr/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Langue de l\'app</string>
+     <string name="phone_language">Celle du téléphone</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d images lues (%2$s)</string>
+ 
+     <string name="step_tv">2. Connecter une TV</string>
+-    <string name="tv_hint">Ouvrez VI Translator sur la TV (Android TV, LG ou Samsung) : un code à 6 chiffres s\'affiche.</string>
++    <string name="tv_hint">Ouvrez LEVEL UP Translator sur la TV (Android TV, LG ou Samsung) : un code à 6 chiffres s\'affiche.</string>
+     <string name="tv_none">Aucune TV connectée pour l\'instant.</string>
+     <string name="tv_find">Trouver des TV</string>
+     <string name="tv_found_none">Aucune TV trouvée : l\'app de la TV est-elle ouverte et sur le même réseau ? Vous pouvez saisir son adresse.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Traduire en</string>
+ 
+     <string name="step_start">4. Traduire</string>
+-    <string name="keep_open_hint">Gardez VI Translator ouvert pendant que vous jouez (avec une PS5, l\'écran peut être éteint).</string>
++    <string name="keep_open_hint">Gardez LEVEL UP Translator ouvert pendant que vous jouez (avec une PS5, l\'écran peut être éteint).</string>
+     <string name="start">Lancer la traduction</string>
+     <string name="stop">Arrêter</string>
+     <string name="choose_console">Choisissez d\'abord votre console.</string>
+diff --git a/app/src/main/res/values-hi/strings.xml b/app/src/main/res/values-hi/strings.xml
+index 4164dc9..fbe3e6e 100644
+--- a/app/src/main/res/values-hi/strings.xml
++++ b/app/src/main/res/values-hi/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">ऐप की भाषा</string>
+     <string name="phone_language">फ़ोन की भाषा</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d फ़्रेम पढ़े (%2$s)</string>
+ 
+     <string name="step_tv">2. टीवी जोड़ें</string>
+-    <string name="tv_hint">टीवी पर VI Translator खोलें (Android TV, LG या Samsung): यह 6 अंकों का कोड दिखाता है।</string>
++    <string name="tv_hint">टीवी पर LEVEL UP Translator खोलें (Android TV, LG या Samsung): यह 6 अंकों का कोड दिखाता है।</string>
+     <string name="tv_none">अभी कोई टीवी नहीं जुड़ा है।</string>
+     <string name="tv_find">टीवी ढूँढें</string>
+     <string name="tv_found_none">कोई टीवी नहीं मिला: क्या टीवी ऐप खुला है और उसी नेटवर्क पर है? आप उसका पता टाइप कर सकते हैं।</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">इस भाषा में अनुवाद</string>
+ 
+     <string name="step_start">4. अनुवाद करें</string>
+-    <string name="keep_open_hint">खेलते समय VI Translator खुला रखें (PS5 के साथ स्क्रीन बंद रह सकती है)।</string>
++    <string name="keep_open_hint">खेलते समय LEVEL UP Translator खुला रखें (PS5 के साथ स्क्रीन बंद रह सकती है)।</string>
+     <string name="start">अनुवाद शुरू करें</string>
+     <string name="stop">रोकें</string>
+     <string name="choose_console">पहले अपना कंसोल चुनें।</string>
+diff --git a/app/src/main/res/values-in/strings.xml b/app/src/main/res/values-in/strings.xml
+index 3708fff..1faecff 100644
+--- a/app/src/main/res/values-in/strings.xml
++++ b/app/src/main/res/values-in/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Bahasa aplikasi</string>
+     <string name="phone_language">Sesuai ponsel</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Membaca %1$d frame (%2$s)</string>
+ 
+     <string name="step_tv">2. Hubungkan TV</string>
+-    <string name="tv_hint">Buka VI Translator di TV (Android TV, LG, atau Samsung): TV akan menampilkan kode 6 digit.</string>
++    <string name="tv_hint">Buka LEVEL UP Translator di TV (Android TV, LG, atau Samsung): TV akan menampilkan kode 6 digit.</string>
+     <string name="tv_none">Belum ada TV yang terhubung.</string>
+     <string name="tv_find">Cari TV</string>
+     <string name="tv_found_none">TV tidak ditemukan: apakah aplikasi TV terbuka dan di jaringan yang sama? Anda bisa mengetik alamatnya.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Terjemahkan ke</string>
+ 
+     <string name="step_start">4. Terjemahkan</string>
+-    <string name="keep_open_hint">Biarkan VI Translator tetap terbuka selama bermain (dengan PS5, layar boleh mati).</string>
++    <string name="keep_open_hint">Biarkan LEVEL UP Translator tetap terbuka selama bermain (dengan PS5, layar boleh mati).</string>
+     <string name="start">Mulai menerjemahkan</string>
+     <string name="stop">Hentikan</string>
+     <string name="choose_console">Pilih konsol Anda terlebih dahulu.</string>
+diff --git a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
+index 98a8e72..a7ff6ab 100644
+--- a/app/src/main/res/values-it/strings.xml
++++ b/app/src/main/res/values-it/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Lingua dell\'app</string>
+     <string name="phone_language">Quella del telefono</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d fotogrammi letti (%2$s)</string>
+ 
+     <string name="step_tv">2. Collega una TV</string>
+-    <string name="tv_hint">Apri VI Translator sulla TV (Android TV, LG o Samsung): mostra un codice di 6 cifre.</string>
++    <string name="tv_hint">Apri LEVEL UP Translator sulla TV (Android TV, LG o Samsung): mostra un codice di 6 cifre.</string>
+     <string name="tv_none">Nessuna TV collegata finora.</string>
+     <string name="tv_find">Trova TV</string>
+     <string name="tv_found_none">Nessuna TV trovata: l\'app della TV è aperta e nella stessa rete? Puoi digitare il suo indirizzo.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Traduci in</string>
+ 
+     <string name="step_start">4. Traduci</string>
+-    <string name="keep_open_hint">Tieni VI Translator aperta mentre giochi (con una PS5 lo schermo può essere spento).</string>
++    <string name="keep_open_hint">Tieni LEVEL UP Translator aperta mentre giochi (con una PS5 lo schermo può essere spento).</string>
+     <string name="start">Avvia traduzione</string>
+     <string name="stop">Ferma</string>
+     <string name="choose_console">Prima scegli la tua console.</string>
+diff --git a/app/src/main/res/values-ja/strings.xml b/app/src/main/res/values-ja/strings.xml
+index 4a6acaf..41ae743 100644
+--- a/app/src/main/res/values-ja/strings.xml
++++ b/app/src/main/res/values-ja/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">アプリの言語</string>
+     <string name="phone_language">スマホと同じ</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d フレームを読み取り（%2$s）</string>
+ 
+     <string name="step_tv">2. テレビを接続</string>
+-    <string name="tv_hint">テレビ（Android TV、LG、Samsung）で VI Translator を開くと、6桁のコードが表示されます。</string>
++    <string name="tv_hint">テレビ（Android TV、LG、Samsung）で LEVEL UP Translator を開くと、6桁のコードが表示されます。</string>
+     <string name="tv_none">まだテレビが接続されていません。</string>
+     <string name="tv_find">テレビを探す</string>
+     <string name="tv_found_none">テレビが見つかりません。テレビのアプリが開いていて、同じネットワーク上にありますか？アドレスを入力することもできます。</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">翻訳先の言語</string>
+ 
+     <string name="step_start">4. 翻訳</string>
+-    <string name="keep_open_hint">プレイ中は VI Translator を開いたままにしてください（PS5 なら画面はオフでもかまいません）。</string>
++    <string name="keep_open_hint">プレイ中は LEVEL UP Translator を開いたままにしてください（PS5 なら画面はオフでもかまいません）。</string>
+     <string name="start">翻訳を開始</string>
+     <string name="stop">停止</string>
+     <string name="choose_console">先にゲーム機を選んでください。</string>
+diff --git a/app/src/main/res/values-ko/strings.xml b/app/src/main/res/values-ko/strings.xml
+index 9d58a33..9b846af 100644
+--- a/app/src/main/res/values-ko/strings.xml
++++ b/app/src/main/res/values-ko/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">앱 언어</string>
+     <string name="phone_language">휴대폰 설정 따름</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d 프레임 읽음 (%2$s)</string>
+ 
+     <string name="step_tv">2. TV 연결</string>
+-    <string name="tv_hint">TV(Android TV, LG 또는 Samsung)에서 VI Translator를 열면 6자리 코드가 표시됩니다.</string>
++    <string name="tv_hint">TV(Android TV, LG 또는 Samsung)에서 LEVEL UP Translator를 열면 6자리 코드가 표시됩니다.</string>
+     <string name="tv_none">아직 연결된 TV가 없습니다.</string>
+     <string name="tv_find">TV 찾기</string>
+     <string name="tv_found_none">TV를 찾지 못했습니다. TV 앱이 열려 있고 같은 네트워크에 있나요? 주소를 직접 입력할 수 있습니다.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">번역할 언어</string>
+ 
+     <string name="step_start">4. 번역</string>
+-    <string name="keep_open_hint">플레이하는 동안 VI Translator를 열어 두세요(PS5는 화면이 꺼져 있어도 됩니다).</string>
++    <string name="keep_open_hint">플레이하는 동안 LEVEL UP Translator를 열어 두세요(PS5는 화면이 꺼져 있어도 됩니다).</string>
+     <string name="start">번역 시작</string>
+     <string name="stop">중지</string>
+     <string name="choose_console">먼저 콘솔을 선택하세요.</string>
+diff --git a/app/src/main/res/values-mr/strings.xml b/app/src/main/res/values-mr/strings.xml
+index 7db01ed..d09d3bf 100644
+--- a/app/src/main/res/values-mr/strings.xml
++++ b/app/src/main/res/values-mr/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">ॲपची भाषा</string>
+     <string name="phone_language">फोनची भाषा</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d फ्रेम वाचल्या (%2$s)</string>
+ 
+     <string name="step_tv">2. टीव्ही जोडा</string>
+-    <string name="tv_hint">टीव्हीवर VI Translator उघडा (Android TV, LG किंवा Samsung): तो 6 अंकी कोड दाखवतो.</string>
++    <string name="tv_hint">टीव्हीवर LEVEL UP Translator उघडा (Android TV, LG किंवा Samsung): तो 6 अंकी कोड दाखवतो.</string>
+     <string name="tv_none">अजून कोणताही टीव्ही जोडलेला नाही.</string>
+     <string name="tv_find">टीव्ही शोधा</string>
+     <string name="tv_found_none">कोणताही टीव्ही सापडला नाही: टीव्ही ॲप उघडे आहे आणि त्याच नेटवर्कवर आहे का? तुम्ही त्याचा पत्ता टाइप करू शकता.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">या भाषेत भाषांतर</string>
+ 
+     <string name="step_start">4. अनुवाद करा</string>
+-    <string name="keep_open_hint">खेळताना VI Translator उघडे ठेवा (PS5 सोबत स्क्रीन बंद असू शकते).</string>
++    <string name="keep_open_hint">खेळताना LEVEL UP Translator उघडे ठेवा (PS5 सोबत स्क्रीन बंद असू शकते).</string>
+     <string name="start">अनुवाद सुरू करा</string>
+     <string name="stop">थांबवा</string>
+     <string name="choose_console">आधी तुमचा कन्सोल निवडा.</string>
+diff --git a/app/src/main/res/values-ms/strings.xml b/app/src/main/res/values-ms/strings.xml
+index 2c351bf..f8d7565 100644
+--- a/app/src/main/res/values-ms/strings.xml
++++ b/app/src/main/res/values-ms/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Bahasa aplikasi</string>
+     <string name="phone_language">Ikut telefon</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Membaca %1$d bingkai (%2$s)</string>
+ 
+     <string name="step_tv">2. Sambungkan TV</string>
+-    <string name="tv_hint">Buka VI Translator pada TV (Android TV, LG atau Samsung): ia memaparkan kod 6 digit.</string>
++    <string name="tv_hint">Buka LEVEL UP Translator pada TV (Android TV, LG atau Samsung): ia memaparkan kod 6 digit.</string>
+     <string name="tv_none">Belum ada TV disambungkan.</string>
+     <string name="tv_find">Cari TV</string>
+     <string name="tv_found_none">Tiada TV ditemui: adakah aplikasi TV dibuka dan dalam rangkaian yang sama? Anda boleh menaip alamatnya.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Terjemah ke</string>
+ 
+     <string name="step_start">4. Terjemah</string>
+-    <string name="keep_open_hint">Biarkan VI Translator terbuka semasa bermain (dengan PS5, skrin boleh dimatikan).</string>
++    <string name="keep_open_hint">Biarkan LEVEL UP Translator terbuka semasa bermain (dengan PS5, skrin boleh dimatikan).</string>
+     <string name="start">Mula menterjemah</string>
+     <string name="stop">Henti</string>
+     <string name="choose_console">Pilih konsol anda dahulu.</string>
+diff --git a/app/src/main/res/values-nl/strings.xml b/app/src/main/res/values-nl/strings.xml
+index dd570d1..dfe9c22 100644
+--- a/app/src/main/res/values-nl/strings.xml
++++ b/app/src/main/res/values-nl/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">App-taal</string>
+     <string name="phone_language">Die van de telefoon</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d frames gelezen (%2$s)</string>
+ 
+     <string name="step_tv">2. Tv koppelen</string>
+-    <string name="tv_hint">Open VI Translator op de tv (Android TV, LG of Samsung): die toont een 6-cijferige code.</string>
++    <string name="tv_hint">Open LEVEL UP Translator op de tv (Android TV, LG of Samsung): die toont een 6-cijferige code.</string>
+     <string name="tv_none">Nog geen tv verbonden.</string>
+     <string name="tv_find">Tv\'s zoeken</string>
+     <string name="tv_found_none">Geen tv gevonden: is de tv-app open en op hetzelfde netwerk? Je kunt het adres typen.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Vertalen naar</string>
+ 
+     <string name="step_start">4. Vertalen</string>
+-    <string name="keep_open_hint">Houd VI Translator open tijdens het spelen (met een PS5 mag het scherm uit).</string>
++    <string name="keep_open_hint">Houd LEVEL UP Translator open tijdens het spelen (met een PS5 mag het scherm uit).</string>
+     <string name="start">Vertalen starten</string>
+     <string name="stop">Stoppen</string>
+     <string name="choose_console">Kies eerst je console.</string>
+diff --git a/app/src/main/res/values-pl/strings.xml b/app/src/main/res/values-pl/strings.xml
+index 4657c55..2cdb6b7 100644
+--- a/app/src/main/res/values-pl/strings.xml
++++ b/app/src/main/res/values-pl/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Język aplikacji</string>
+     <string name="phone_language">Jak w telefonie</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Odczytane klatki: %1$d (%2$s)</string>
+ 
+     <string name="step_tv">2. Połącz telewizor</string>
+-    <string name="tv_hint">Otwórz VI Translator na telewizorze (Android TV, LG lub Samsung): wyświetli 6-cyfrowy kod.</string>
++    <string name="tv_hint">Otwórz LEVEL UP Translator na telewizorze (Android TV, LG lub Samsung): wyświetli 6-cyfrowy kod.</string>
+     <string name="tv_none">Jeszcze nie połączono telewizora.</string>
+     <string name="tv_find">Znajdź telewizory</string>
+     <string name="tv_found_none">Nie znaleziono telewizora: czy aplikacja na telewizorze jest otwarta i w tej samej sieci? Możesz wpisać jego adres.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Tłumacz na</string>
+ 
+     <string name="step_start">4. Tłumaczenie</string>
+-    <string name="keep_open_hint">Podczas gry nie zamykaj VI Translator (przy PS5 ekran może być wyłączony).</string>
++    <string name="keep_open_hint">Podczas gry nie zamykaj LEVEL UP Translator (przy PS5 ekran może być wyłączony).</string>
+     <string name="start">Rozpocznij tłumaczenie</string>
+     <string name="stop">Zatrzymaj</string>
+     <string name="choose_console">Najpierw wybierz konsolę.</string>
+diff --git a/app/src/main/res/values-pt-rBR/strings.xml b/app/src/main/res/values-pt-rBR/strings.xml
+index 216a82c..8600e9f 100644
+--- a/app/src/main/res/values-pt-rBR/strings.xml
++++ b/app/src/main/res/values-pt-rBR/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Idioma do app</string>
+     <string name="phone_language">O do celular</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d quadros lidos (%2$s)</string>
+ 
+     <string name="step_tv">2. Conectar uma TV</string>
+-    <string name="tv_hint">Abra o VI Translator na TV (Android TV, LG ou Samsung): ele mostra um código de 6 dígitos.</string>
++    <string name="tv_hint">Abra o LEVEL UP Translator na TV (Android TV, LG ou Samsung): ele mostra um código de 6 dígitos.</string>
+     <string name="tv_none">Nenhuma TV conectada ainda.</string>
+     <string name="tv_find">Encontrar TVs</string>
+     <string name="tv_found_none">Nenhuma TV encontrada: o app da TV está aberto e na mesma rede? Você pode digitar o endereço dela.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Traduzir para</string>
+ 
+     <string name="step_start">4. Traduzir</string>
+-    <string name="keep_open_hint">Mantenha o VI Translator aberto enquanto joga (com um PS5 a tela pode ficar apagada).</string>
++    <string name="keep_open_hint">Mantenha o LEVEL UP Translator aberto enquanto joga (com um PS5 a tela pode ficar apagada).</string>
+     <string name="start">Começar a traduzir</string>
+     <string name="stop">Parar</string>
+     <string name="choose_console">Escolha seu console primeiro.</string>
+diff --git a/app/src/main/res/values-ro/strings.xml b/app/src/main/res/values-ro/strings.xml
+index 1a33317..4142df1 100644
+--- a/app/src/main/res/values-ro/strings.xml
++++ b/app/src/main/res/values-ro/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Limba aplicației</string>
+     <string name="phone_language">Cea a telefonului</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d cadre citite (%2$s)</string>
+ 
+     <string name="step_tv">2. Conectează un televizor</string>
+-    <string name="tv_hint">Deschideți VI Translator pe televizor (Android TV, LG sau Samsung): afișează un cod din 6 cifre.</string>
++    <string name="tv_hint">Deschideți LEVEL UP Translator pe televizor (Android TV, LG sau Samsung): afișează un cod din 6 cifre.</string>
+     <string name="tv_none">Niciun televizor conectat încă.</string>
+     <string name="tv_find">Caută televizoare</string>
+     <string name="tv_found_none">Niciun televizor găsit: este aplicația deschisă pe televizor și în aceeași rețea? Puteți scrie adresa lui.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Tradu în</string>
+ 
+     <string name="step_start">4. Traducere</string>
+-    <string name="keep_open_hint">Țineți VI Translator deschis cât jucați (cu un PS5, ecranul poate fi stins).</string>
++    <string name="keep_open_hint">Țineți LEVEL UP Translator deschis cât jucați (cu un PS5, ecranul poate fi stins).</string>
+     <string name="start">Începe traducerea</string>
+     <string name="stop">Oprește</string>
+     <string name="choose_console">Alegeți mai întâi consola.</string>
+diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
+index d630f3d..caacf02 100644
+--- a/app/src/main/res/values-ru/strings.xml
++++ b/app/src/main/res/values-ru/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Язык приложения</string>
+     <string name="phone_language">Как в телефоне</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Прочитано кадров: %1$d (%2$s)</string>
+ 
+     <string name="step_tv">2. Подключить телевизор</string>
+-    <string name="tv_hint">Откройте VI Translator на телевизоре (Android TV, LG или Samsung): он покажет 6-значный код.</string>
++    <string name="tv_hint">Откройте LEVEL UP Translator на телевизоре (Android TV, LG или Samsung): он покажет 6-значный код.</string>
+     <string name="tv_none">Телевизор ещё не подключён.</string>
+     <string name="tv_find">Найти телевизоры</string>
+     <string name="tv_found_none">Телевизор не найден: открыто ли приложение на телевизоре и в той же ли он сети? Можно ввести его адрес.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Переводить на</string>
+ 
+     <string name="step_start">4. Перевод</string>
+-    <string name="keep_open_hint">Не закрывайте VI Translator во время игры (с PS5 экран можно выключить).</string>
++    <string name="keep_open_hint">Не закрывайте LEVEL UP Translator во время игры (с PS5 экран можно выключить).</string>
+     <string name="start">Начать перевод</string>
+     <string name="stop">Остановить</string>
+     <string name="choose_console">Сначала выберите консоль.</string>
+diff --git a/app/src/main/res/values-sw/strings.xml b/app/src/main/res/values-sw/strings.xml
+index 7ef7990..f9bed1d 100644
+--- a/app/src/main/res/values-sw/strings.xml
++++ b/app/src/main/res/values-sw/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Lugha ya programu</string>
+     <string name="phone_language">Ya simu</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Imesoma fremu %1$d (%2$s)</string>
+ 
+     <string name="step_tv">2. Unganisha TV</string>
+-    <string name="tv_hint">Fungua VI Translator kwenye TV (Android TV, LG au Samsung): itaonyesha msimbo wa tarakimu 6.</string>
++    <string name="tv_hint">Fungua LEVEL UP Translator kwenye TV (Android TV, LG au Samsung): itaonyesha msimbo wa tarakimu 6.</string>
+     <string name="tv_none">Bado hakuna TV iliyounganishwa.</string>
+     <string name="tv_find">Tafuta TV</string>
+     <string name="tv_found_none">Hakuna TV iliyopatikana: je, programu ya TV imefunguliwa na iko kwenye mtandao uleule? Unaweza kuandika anwani yake.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Tafsiri kwa</string>
+ 
+     <string name="step_start">4. Tafsiri</string>
+-    <string name="keep_open_hint">Acha VI Translator wazi unapocheza (ukitumia PS5 skrini inaweza kuzimwa).</string>
++    <string name="keep_open_hint">Acha LEVEL UP Translator wazi unapocheza (ukitumia PS5 skrini inaweza kuzimwa).</string>
+     <string name="start">Anza kutafsiri</string>
+     <string name="stop">Simamisha</string>
+     <string name="choose_console">Chagua koni yako kwanza.</string>
+diff --git a/app/src/main/res/values-ta/strings.xml b/app/src/main/res/values-ta/strings.xml
+index b31e01a..2c6512d 100644
+--- a/app/src/main/res/values-ta/strings.xml
++++ b/app/src/main/res/values-ta/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">செயலியின் மொழி</string>
+     <string name="phone_language">போனின் மொழி</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d ஃப்ரேம்கள் படிக்கப்பட்டன (%2$s)</string>
+ 
+     <string name="step_tv">2. டிவியை இணை</string>
+-    <string name="tv_hint">டிவியில் VI Translator-ஐத் திறக்கவும் (Android TV, LG அல்லது Samsung): அது 6 இலக்கக் குறியீட்டைக் காட்டும்.</string>
++    <string name="tv_hint">டிவியில் LEVEL UP Translator-ஐத் திறக்கவும் (Android TV, LG அல்லது Samsung): அது 6 இலக்கக் குறியீட்டைக் காட்டும்.</string>
+     <string name="tv_none">இன்னும் எந்த டிவியும் இணைக்கப்படவில்லை.</string>
+     <string name="tv_find">டிவிகளைக் கண்டுபிடி</string>
+     <string name="tv_found_none">டிவி கிடைக்கவில்லை: டிவி செயலி திறந்து, அதே நெட்வொர்க்கில் உள்ளதா? அதன் முகவரியைத் தட்டச்சு செய்யலாம்.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">மொழிபெயர்க்கும் மொழி</string>
+ 
+     <string name="step_start">4. மொழிபெயர்</string>
+-    <string name="keep_open_hint">விளையாடும்போது VI Translator-ஐத் திறந்தே வைத்திருக்கவும் (PS5 என்றால் திரை அணைந்திருக்கலாம்).</string>
++    <string name="keep_open_hint">விளையாடும்போது LEVEL UP Translator-ஐத் திறந்தே வைத்திருக்கவும் (PS5 என்றால் திரை அணைந்திருக்கலாம்).</string>
+     <string name="start">மொழிபெயர்க்கத் தொடங்கு</string>
+     <string name="stop">நிறுத்து</string>
+     <string name="choose_console">முதலில் உங்கள் கன்சோலைத் தேர்ந்தெடுக்கவும்.</string>
+diff --git a/app/src/main/res/values-te/strings.xml b/app/src/main/res/values-te/strings.xml
+index 425f539..80e573e 100644
+--- a/app/src/main/res/values-te/strings.xml
++++ b/app/src/main/res/values-te/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">యాప్ భాష</string>
+     <string name="phone_language">ఫోన్ భాష</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d ఫ్రేమ్‌లు చదివింది (%2$s)</string>
+ 
+     <string name="step_tv">2. టీవీని కనెక్ట్ చేయండి</string>
+-    <string name="tv_hint">టీవీలో VI Translator తెరవండి (Android TV, LG లేదా Samsung): అది 6 అంకెల కోడ్‌ను చూపుతుంది.</string>
++    <string name="tv_hint">టీవీలో LEVEL UP Translator తెరవండి (Android TV, LG లేదా Samsung): అది 6 అంకెల కోడ్‌ను చూపుతుంది.</string>
+     <string name="tv_none">ఇంకా ఏ టీవీ కనెక్ట్ కాలేదు.</string>
+     <string name="tv_find">టీవీలను కనుగొనండి</string>
+     <string name="tv_found_none">టీవీ కనుగొనబడలేదు: టీవీ యాప్ తెరిచి, అదే నెట్‌వర్క్‌లో ఉందా? దాని చిరునామాను టైప్ చేయవచ్చు.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">అనువాద భాష</string>
+ 
+     <string name="step_start">4. అనువదించండి</string>
+-    <string name="keep_open_hint">ఆడుతున్నప్పుడు VI Translatorను తెరిచే ఉంచండి (PS5తో అయితే స్క్రీన్ ఆఫ్‌లో ఉండవచ్చు).</string>
++    <string name="keep_open_hint">ఆడుతున్నప్పుడు LEVEL UP Translatorను తెరిచే ఉంచండి (PS5తో అయితే స్క్రీన్ ఆఫ్‌లో ఉండవచ్చు).</string>
+     <string name="start">అనువాదం ప్రారంభించు</string>
+     <string name="stop">ఆపు</string>
+     <string name="choose_console">ముందుగా మీ కన్సోల్‌ను ఎంచుకోండి.</string>
+diff --git a/app/src/main/res/values-th/strings.xml b/app/src/main/res/values-th/strings.xml
+index acaa56c..ada9950 100644
+--- a/app/src/main/res/values-th/strings.xml
++++ b/app/src/main/res/values-th/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">ภาษาของแอป</string>
+     <string name="phone_language">ภาษาของโทรศัพท์</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">อ่านแล้ว %1$d เฟรม (%2$s)</string>
+ 
+     <string name="step_tv">2. เชื่อมต่อทีวี</string>
+-    <string name="tv_hint">เปิด VI Translator บนทีวี (Android TV, LG หรือ Samsung): ทีวีจะแสดงรหัส 6 หลัก</string>
++    <string name="tv_hint">เปิด LEVEL UP Translator บนทีวี (Android TV, LG หรือ Samsung): ทีวีจะแสดงรหัส 6 หลัก</string>
+     <string name="tv_none">ยังไม่ได้เชื่อมต่อทีวี</string>
+     <string name="tv_find">ค้นหาทีวี</string>
+     <string name="tv_found_none">ไม่พบทีวี: แอปบนทีวีเปิดอยู่และอยู่ในเครือข่ายเดียวกันหรือไม่ คุณพิมพ์ที่อยู่ของทีวีได้</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">แปลเป็น</string>
+ 
+     <string name="step_start">4. แปล</string>
+-    <string name="keep_open_hint">เปิด VI Translator ค้างไว้ขณะเล่น (ถ้าใช้ PS5 ปิดหน้าจอได้)</string>
++    <string name="keep_open_hint">เปิด LEVEL UP Translator ค้างไว้ขณะเล่น (ถ้าใช้ PS5 ปิดหน้าจอได้)</string>
+     <string name="start">เริ่มแปล</string>
+     <string name="stop">หยุด</string>
+     <string name="choose_console">เลือกคอนโซลของคุณก่อน</string>
+diff --git a/app/src/main/res/values-tr/strings.xml b/app/src/main/res/values-tr/strings.xml
+index a400d0d..3206557 100644
+--- a/app/src/main/res/values-tr/strings.xml
++++ b/app/src/main/res/values-tr/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Uygulama dili</string>
+     <string name="phone_language">Telefonunki</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d kare okundu (%2$s)</string>
+ 
+     <string name="step_tv">2. Televizyon bağla</string>
+-    <string name="tv_hint">VI Translator\'ı televizyonda aç (Android TV, LG veya Samsung): 6 haneli bir kod gösterir.</string>
++    <string name="tv_hint">LEVEL UP Translator\'ı televizyonda aç (Android TV, LG veya Samsung): 6 haneli bir kod gösterir.</string>
+     <string name="tv_none">Henüz bağlı televizyon yok.</string>
+     <string name="tv_find">Televizyonları bul</string>
+     <string name="tv_found_none">Televizyon bulunamadı: TV uygulaması açık ve aynı ağda mı? Adresini yazabilirsin.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Çeviri dili</string>
+ 
+     <string name="step_start">4. Çevir</string>
+-    <string name="keep_open_hint">Oynarken VI Translator\'ı açık tut (PS5 ile ekran kapalı olabilir).</string>
++    <string name="keep_open_hint">Oynarken LEVEL UP Translator\'ı açık tut (PS5 ile ekran kapalı olabilir).</string>
+     <string name="start">Çevirmeye başla</string>
+     <string name="stop">Durdur</string>
+     <string name="choose_console">Önce konsolunu seç.</string>
+diff --git a/app/src/main/res/values-uk/strings.xml b/app/src/main/res/values-uk/strings.xml
+index a546f35..4316437 100644
+--- a/app/src/main/res/values-uk/strings.xml
++++ b/app/src/main/res/values-uk/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Мова застосунку</string>
+     <string name="phone_language">Як у телефоні</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Прочитано кадрів: %1$d (%2$s)</string>
+ 
+     <string name="step_tv">2. Під’єднати телевізор</string>
+-    <string name="tv_hint">Відкрийте VI Translator на телевізорі (Android TV, LG або Samsung): він покаже 6-значний код.</string>
++    <string name="tv_hint">Відкрийте LEVEL UP Translator на телевізорі (Android TV, LG або Samsung): він покаже 6-значний код.</string>
+     <string name="tv_none">Телевізор ще не під’єднано.</string>
+     <string name="tv_find">Знайти телевізори</string>
+     <string name="tv_found_none">Телевізор не знайдено: чи відкрито застосунок на телевізорі і чи він у тій самій мережі? Можна ввести його адресу.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Перекладати на</string>
+ 
+     <string name="step_start">4. Переклад</string>
+-    <string name="keep_open_hint">Не закривайте VI Translator під час гри (з PS5 екран можна вимкнути).</string>
++    <string name="keep_open_hint">Не закривайте LEVEL UP Translator під час гри (з PS5 екран можна вимкнути).</string>
+     <string name="start">Почати переклад</string>
+     <string name="stop">Зупинити</string>
+     <string name="choose_console">Спершу виберіть консоль.</string>
+diff --git a/app/src/main/res/values-ur/strings.xml b/app/src/main/res/values-ur/strings.xml
+index f2717e7..e0152cd 100644
+--- a/app/src/main/res/values-ur/strings.xml
++++ b/app/src/main/res/values-ur/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">ایپ کی زبان</string>
+     <string name="phone_language">فون کی زبان</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">%1$d فریم پڑھے (%2$s)</string>
+ 
+     <string name="step_tv">2. ٹی وی جوڑیں</string>
+-    <string name="tv_hint">ٹی وی پر VI Translator کھولیں (Android TV، LG یا Samsung): یہ 6 ہندسوں کا کوڈ دکھاتا ہے۔</string>
++    <string name="tv_hint">ٹی وی پر LEVEL UP Translator کھولیں (Android TV، LG یا Samsung): یہ 6 ہندسوں کا کوڈ دکھاتا ہے۔</string>
+     <string name="tv_none">ابھی کوئی ٹی وی جڑا ہوا نہیں۔</string>
+     <string name="tv_find">ٹی وی تلاش کریں</string>
+     <string name="tv_found_none">کوئی ٹی وی نہیں ملا: کیا ٹی وی ایپ کھلی ہے اور اسی نیٹ ورک پر ہے؟ آپ اس کا پتہ ٹائپ کر سکتے ہیں۔</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">اس زبان میں ترجمہ</string>
+ 
+     <string name="step_start">4. ترجمہ کریں</string>
+-    <string name="keep_open_hint">کھیلتے وقت VI Translator کھلا رکھیں (PS5 کے ساتھ اسکرین بند رہ سکتی ہے)۔</string>
++    <string name="keep_open_hint">کھیلتے وقت LEVEL UP Translator کھلا رکھیں (PS5 کے ساتھ اسکرین بند رہ سکتی ہے)۔</string>
+     <string name="start">ترجمہ شروع کریں</string>
+     <string name="stop">روکیں</string>
+     <string name="choose_console">پہلے اپنا کنسول منتخب کریں۔</string>
+diff --git a/app/src/main/res/values-vi/strings.xml b/app/src/main/res/values-vi/strings.xml
+index c758a31..d091e3c 100644
+--- a/app/src/main/res/values-vi/strings.xml
++++ b/app/src/main/res/values-vi/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">Ngôn ngữ ứng dụng</string>
+     <string name="phone_language">Theo điện thoại</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Đã đọc %1$d khung hình (%2$s)</string>
+ 
+     <string name="step_tv">2. Kết nối TV</string>
+-    <string name="tv_hint">Mở VI Translator trên TV (Android TV, LG hoặc Samsung): TV sẽ hiển thị mã 6 chữ số.</string>
++    <string name="tv_hint">Mở LEVEL UP Translator trên TV (Android TV, LG hoặc Samsung): TV sẽ hiển thị mã 6 chữ số.</string>
+     <string name="tv_none">Chưa kết nối TV nào.</string>
+     <string name="tv_find">Tìm TV</string>
+     <string name="tv_found_none">Không tìm thấy TV: ứng dụng trên TV đã mở và cùng mạng chưa? Bạn có thể nhập địa chỉ của TV.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Dịch sang</string>
+ 
+     <string name="step_start">4. Dịch</string>
+-    <string name="keep_open_hint">Hãy để VI Translator mở khi chơi (với PS5 có thể tắt màn hình).</string>
++    <string name="keep_open_hint">Hãy để LEVEL UP Translator mở khi chơi (với PS5 có thể tắt màn hình).</string>
+     <string name="start">Bắt đầu dịch</string>
+     <string name="stop">Dừng</string>
+     <string name="choose_console">Hãy chọn máy chơi game trước.</string>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 789c442..75e7aaf 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">VI Translator</string>
++    <string name="app_name">LEVEL UP Translator</string>
+     <string name="ui_language">App language</string>
+     <string name="phone_language">The phone\'s</string>
+ 
+@@ -33,7 +33,7 @@
+     <string name="xbox_status">Read %1$d frames (%2$s)</string>
+ 
+     <string name="step_tv">2. Connect a TV</string>
+-    <string name="tv_hint">Open VI Translator on the TV (Android TV, LG or Samsung): it shows a 6-digit code.</string>
++    <string name="tv_hint">Open LEVEL UP Translator on the TV (Android TV, LG or Samsung): it shows a 6-digit code.</string>
+     <string name="tv_none">No TV connected yet.</string>
+     <string name="tv_find">Find TVs</string>
+     <string name="tv_found_none">No TV found: is the TV app open and on the same network? You can type its address.</string>
+@@ -53,7 +53,7 @@
+     <string name="translate_into">Translate into</string>
+ 
+     <string name="step_start">4. Translate</string>
+-    <string name="keep_open_hint">Keep VI Translator open while playing (with a PS5 the screen can be off).</string>
++    <string name="keep_open_hint">Keep LEVEL UP Translator open while playing (with a PS5 the screen can be off).</string>
+     <string name="start">Start translating</string>
+     <string name="stop">Stop</string>
+     <string name="choose_console">Choose your console first.</string>
+-- 
+2.56.1
+
