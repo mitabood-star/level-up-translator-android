@@ -1,17 +1,49 @@
 
-      - name: Find and apply LEVEL UP patch
-        run: |
-          PATCH_FILE=$(find . -type f -name "0001-Rebrand-app-to-LEVEL-UP-Translator.patch" | head -n 1)
+name: LEVEL UP Translator APK Build
 
-          if [ -z "$PATCH_FILE" ]; then
-            echo "ERROR: LEVEL UP patch not found"
-            find . -maxdepth 3 -type f
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show project files
+        run: |
+          echo "Searching for project files"
+          find . -maxdepth 4 -type f \( -name "settings.gradle" -o -name "settings.gradle.kts" \)
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Build APK
+        run: |
+          if [ ! -f "./gradlew" ]; then
+            echo "Gradle wrapper not found in repository root"
             exit 1
           fi
+          chmod +x ./gradlew
+          ./gradlew --no-daemon assembleDebug
 
-          echo "Found patch: $PATCH_FILE"
-
-          git apply --check "$PATCH_FILE"
-          git apply "$PATCH_FILE"
-
-          echo "LEVEL UP patch applied successfully"
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LEVEL-UP-Translator-APK
+          path: "**/build/outputs/apk/debug/*.apk"
+          if-no-files-found: error
