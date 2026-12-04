@@ -1,23 +1,28 @@
 
-      - name: Find Gradle wrapper and build APK
+name: LEVEL UP Translator
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Find project files
+        shell: bash
         run: |
-          echo "Searching for Gradle wrapper..."
-
-          WRAPPER=$(find . -type f -name gradlew | head -n 1)
-
-          if [ -z "$WRAPPER" ]; then
-            echo "ERROR: gradlew not found"
-            echo "Project files:"
-            find . -maxdepth 4 -type f | head -150
-            exit 1
-          fi
-
-          PROJECT_DIR=$(dirname "$WRAPPER")
-
-          echo "Gradle project: $PROJECT_DIR"
-
-          chmod +x "$WRAPPER"
-
-          cd "$PROJECT_DIR"
-
-          ./gradlew --no-daemon assembleDebug
+          echo "=== PROJECT STRUCTURE ==="
+          find . -maxdepth 5 -type f \( \
+            -name "gradlew" -o \
+            -name "settings.gradle" -o \
+            -name "settings.gradle.kts" \
+          \) -print
