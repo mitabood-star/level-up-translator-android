@@ -1,49 +1,23 @@
 
-name: LEVEL UP Translator APK Build
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Show project files
+      - name: Find Gradle wrapper and build APK
         run: |
-          echo "Searching for project files"
-          find . -maxdepth 4 -type f \( -name "settings.gradle" -o -name "settings.gradle.kts" \)
+          echo "Searching for Gradle wrapper..."
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+          WRAPPER=$(find . -type f -name gradlew | head -n 1)
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-
-      - name: Build APK
-        run: |
-          if [ ! -f "./gradlew" ]; then
-            echo "Gradle wrapper not found in repository root"
+          if [ -z "$WRAPPER" ]; then
+            echo "ERROR: gradlew not found"
+            echo "Project files:"
+            find . -maxdepth 4 -type f | head -150
             exit 1
           fi
-          chmod +x ./gradlew
-          ./gradlew --no-daemon assembleDebug
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: LEVEL-UP-Translator-APK
-          path: "**/build/outputs/apk/debug/*.apk"
-          if-no-files-found: error
+          PROJECT_DIR=$(dirname "$WRAPPER")
+
+          echo "Gradle project: $PROJECT_DIR"
+
+          chmod +x "$WRAPPER"
+
+          cd "$PROJECT_DIR"
+
+          ./gradlew --no-daemon assembleDebug
