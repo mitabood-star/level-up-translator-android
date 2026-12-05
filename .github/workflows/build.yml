@@ -3,7 +3,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, level-up-translator-import]
   pull_request:
 
 permissions:
