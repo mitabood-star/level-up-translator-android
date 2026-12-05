@@ -18,12 +18,17 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Extract uploaded ZIP archives
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p _ci_extract
-
+          mkdir -p ci_extract
           shopt -s nullglob
           archives=( *.zip )
 
@@ -34,9 +39,8 @@ jobs:
 
           for archive in "${archives[@]}"; do
             name="${archive%.zip}"
-            destination="_ci_extract/$name"
+            destination="ci_extract/$name"
             mkdir -p "$destination"
-
             echo "Extracting: $archive"
             unzip -q "$archive" -d "$destination"
           done
@@ -47,24 +51,48 @@ jobs:
           set -euo pipefail
 
           echo "===== GRADLE WRAPPERS ====="
-          find _ci_extract -type f -name gradlew -print
+          find ci_extract -type f -name gradlew -print
 
           echo "===== GRADLE SETTINGS ====="
-          find _ci_extract -type f \( \
-            -name settings.gradle \
-            -o -name settings.gradle.kts \
-          \) -print
+          find ci_extract -type f \
+            \( -name settings.gradle -o -name settings.gradle.kts \) -print
 
           echo "===== ANDROID MANIFESTS ====="
-          find _ci_extract -type f \
+          find ci_extract -type f \
             -path '*/src/main/AndroidManifest.xml' -print
 
           echo "===== RUST CORE ====="
-          find _ci_extract -type f -name Cargo.toml -print
+          find ci_extract -type f -name Cargo.toml -print
 
           echo "===== NATIVE LIBRARIES ====="
-          find _ci_extract -type f \
-            -name 'libvi_translator_ffi.so' -print
+          find ci_extract -type f -name 'libvi_translator_ffi.so' -print
 
           echo "===== PROJECT FILES ====="
-          find _ci_extract -maxdepth 5 -type f | head -200
+          find ci_extract -maxdepth 5 -type f | head -200
+
+      - name: Build Android APK
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          WRAPPER="$(find ci_extract -type f -name gradlew -print -quit)"
+
+          if [ -z "$WRAPPER" ]; then
+            echo "::error::Gradle wrapper not found"
+            exit 1
+          fi
+
+          PROJECT_DIR="$(dirname "$WRAPPER")"
+
+          chmod +x "$WRAPPER"
+          cd "$PROJECT_DIR"
+
+          ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LEVEL-UP-Translator-APK
+          path: ci_extract/**/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
