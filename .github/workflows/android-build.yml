@@ -28,6 +28,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+
           mkdir -p ci_extract
           shopt -s nullglob
           archives=( *.zip )
@@ -41,53 +42,76 @@ jobs:
             name="${archive%.zip}"
             destination="ci_extract/$name"
             mkdir -p "$destination"
+
             echo "Extracting: $archive"
             unzip -q "$archive" -d "$destination"
           done
 
-      - name: Locate Android and VI Core
+      - name: Locate Android project
+        id: locate
         shell: bash
         run: |
           set -euo pipefail
 
-          echo "===== GRADLE WRAPPERS ====="
-          find ci_extract -type f -name gradlew -print
+          echo "Searching for Android project..."
 
-          echo "===== GRADLE SETTINGS ====="
-          find ci_extract -type f \
-            \( -name settings.gradle -o -name settings.gradle.kts \) -print
+          PROJECT_SETTINGS=""
 
-          echo "===== ANDROID MANIFESTS ====="
-          find ci_extract -type f \
-            -path '*/src/main/AndroidManifest.xml' -print
+          while IFS= read -r file; do
+            DIR="$(dirname "$file")"
 
-          echo "===== RUST CORE ====="
-          find ci_extract -type f -name Cargo.toml -print
+            if [ -f "$DIR/app/build.gradle" ] || \
+               [ -f "$DIR/app/build.gradle.kts" ]; then
+              PROJECT_SETTINGS="$file"
+              break
+            fi
+          done < <(
+            find ci_extract -type f \
+              \( -name settings.gradle \
+              -o -name settings.gradle.kts \)
+          )
 
-          echo "===== NATIVE LIBRARIES ====="
-          find ci_extract -type f -name 'libvi_translator_ffi.so' -print
+          if [ -z "$PROJECT_SETTINGS" ]; then
+            echo "::error::Android Gradle project not found"
+            find ci_extract -maxdepth 6 -type f
+            exit 1
+          fi
+
+          PROJECT_DIR="$(dirname "$PROJECT_SETTINGS")"
+
+          echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+
+          echo "Android project: $PROJECT_DIR"
 
           echo "===== PROJECT FILES ====="
-          find ci_extract -maxdepth 5 -type f | head -200
+          ls -la "$PROJECT_DIR"
+
+          echo "===== GRADLE WRAPPER ====="
+          find "$PROJECT_DIR" -maxdepth 2 \
+            -name gradlew -print
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
 
       - name: Build Android APK
         shell: bash
         run: |
           set -euo pipefail
 
-          WRAPPER="$(find ci_extract -type f -name gradlew -print -quit)"
+          PROJECT_DIR="${{ steps.locate.outputs.project_dir }}"
 
-          if [ -z "$WRAPPER" ]; then
-            echo "::error::Gradle wrapper not found"
-            exit 1
-          fi
-
-          PROJECT_DIR="$(dirname "$WRAPPER")"
-
-          chmod +x "$WRAPPER"
           cd "$PROJECT_DIR"
 
-          ./gradlew --no-daemon --stacktrace assembleDebug
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew --no-daemon --stacktrace assembleDebug
+          else
+            echo "Gradle wrapper missing."
+            echo "Using installed Gradle."
+            gradle --no-daemon --stacktrace assembleDebug
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
