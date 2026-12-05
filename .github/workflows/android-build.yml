@@ -13,16 +13,58 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Find project files
+      - name: Extract uploaded ZIP archives
         shell: bash
         run: |
-          echo "=== PROJECT STRUCTURE ==="
-          find . -maxdepth 5 -type f \( \
-            -name "gradlew" -o \
-            -name "settings.gradle" -o \
-            -name "settings.gradle.kts" \
+          set -euo pipefail
+          mkdir -p _ci_extract
+
+          shopt -s nullglob
+          archives=( *.zip )
+
+          if [ ${#archives[@]} -eq 0 ]; then
+            echo "::error::No ZIP archives found"
+            exit 1
+          fi
+
+          for archive in "${archives[@]}"; do
+            name="${archive%.zip}"
+            destination="_ci_extract/$name"
+            mkdir -p "$destination"
+
+            echo "Extracting: $archive"
+            unzip -q "$archive" -d "$destination"
+          done
+
+      - name: Locate Android and VI Core
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "===== GRADLE WRAPPERS ====="
+          find _ci_extract -type f -name gradlew -print
+
+          echo "===== GRADLE SETTINGS ====="
+          find _ci_extract -type f \( \
+            -name settings.gradle \
+            -o -name settings.gradle.kts \
           \) -print
+
+          echo "===== ANDROID MANIFESTS ====="
+          find _ci_extract -type f \
+            -path '*/src/main/AndroidManifest.xml' -print
+
+          echo "===== RUST CORE ====="
+          find _ci_extract -type f -name Cargo.toml -print
+
+          echo "===== NATIVE LIBRARIES ====="
+          find _ci_extract -type f \
+            -name 'libvi_translator_ffi.so' -print
+
+          echo "===== PROJECT FILES ====="
+          find _ci_extract -maxdepth 5 -type f | head -200
