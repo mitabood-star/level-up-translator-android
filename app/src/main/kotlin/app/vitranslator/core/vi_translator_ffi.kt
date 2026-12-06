@@ -344,7 +344,7 @@ internal inline fun<T, reified E: Throwable> uniffiTraitInterfaceCallWithError(
         }
     }
 }
-// Initial value and increment amount for handles.
+// Initial value and increment amount for handles. 
 // These ensure that Kotlin-generated handles always have the lowest bit set
 private const val UNIFFI_HANDLEMAP_INITIAL = 1.toLong()
 private const val UNIFFI_HANDLEMAP_DELTA = 2.toLong()
@@ -354,7 +354,7 @@ private const val UNIFFI_HANDLEMAP_DELTA = 2.toLong()
 // This is used pass an opaque 64-bit handle representing a foreign object to the Rust code.
 internal class UniffiHandleMap<T: Any> {
     private val map = ConcurrentHashMap<Long, T>()
-    // Start
+    // Start 
     private val counter = java.util.concurrent.atomic.AtomicLong(UNIFFI_HANDLEMAP_INITIAL)
 
     val size: Int
@@ -986,16 +986,16 @@ internal object IntegrityCheckingUniffiLib {
     external fun ffi_vi_translator_ffi_uniffi_contract_version(
     ): Int
 
-
+        
 }
 
 internal object UniffiLib {
-
+    
     // The Cleaner for the whole library
     internal val CLEANER: UniffiCleaner by lazy {
         UniffiCleaner.create()
     }
-
+    
 
     init {
         Native.register(UniffiLib::class.java, findLibraryName(componentName = "vi_translator_ffi"))
@@ -1003,257 +1003,257 @@ internal object UniffiLib {
         uniffiCallbackInterfaceEngineListener.register(this)
         uniffiCallbackInterfaceTextRecognizer.register(this)
         uniffiCallbackInterfaceXboxTokenListener.register(this)
-
+        
     }
 
     internal fun ensureInitialized() = Unit
-    external fun uniffi_vi_translator_ffi_fn_clone_devicetranslator(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_clone_devicetranslator(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_free_devicetranslator(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_free_devicetranslator(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_vi_translator_ffi_fn_init_callback_vtable_devicetranslator(`vtable`: UniffiVTableCallbackInterfaceDeviceTranslator,
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_devicetranslator_translate(`ptr`: Long,`text`: RustBuffer.ByValue,`lang`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_devicetranslator_translate(`ptr`: Long,`text`: RustBuffer.ByValue,`lang`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_clone_engine(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_clone_engine(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_free_engine(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_free_engine(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_constructor_engine_new(`dataDir`: RustBuffer.ByValue,`dbDir`: RustBuffer.ByValue,`recognizer`: Long,`listener`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_constructor_engine_new(`dataDir`: RustBuffer.ByValue,`dbDir`: RustBuffer.ByValue,`recognizer`: Long,`listener`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_method_engine_adopt_stream_resolutions(`ptr`: Long,`ps5`: Int,`xbox`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_adopt_stream_resolutions(`ptr`: Long,`ps5`: Int,`xbox`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_engine_config_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_config_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_find_tvs(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_find_tvs(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_font_list(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_font_list(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_game(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_game(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_games(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_games(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_home_address(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_home_address(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_lan_info(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_lan_info(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_list_tvs(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_list_tvs(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_local_viewer_url(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_local_viewer_url(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_memory_clear(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_memory_clear(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_engine_memory_stats_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_memory_stats_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_no_picture(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_no_picture(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_method_engine_overlay_state_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_overlay_state_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_page_options(`ptr`: Long,`game`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_page_options(`ptr`: Long,`game`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_pair_tv(`ptr`: Long,`address`: RustBuffer.ByValue,`code`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_pair_tv(`ptr`: Long,`address`: RustBuffer.ByValue,`code`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_perf_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_perf_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_prepare(`ptr`: Long,`game`: RustBuffer.ByValue,`language`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_prepare(`ptr`: Long,`game`: RustBuffer.ByValue,`language`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_engine_process_areas(`ptr`: Long,`frameWidth`: Int,`frameHeight`: Int,`areas`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_process_areas(`ptr`: Long,`frameWidth`: Int,`frameHeight`: Int,`areas`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_method_engine_process_frame(`ptr`: Long,`rgba`: RustBuffer.ByValue,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_process_frame(`ptr`: Long,`rgba`: RustBuffer.ByValue,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_method_engine_process_frame_at(`ptr`: Long,`address`: Long,`len`: Long,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_process_frame_at(`ptr`: Long,`address`: Long,`len`: Long,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_method_engine_read_areas(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_read_areas(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_read_pages_folder(`ptr`: Long,`dir`: RustBuffer.ByValue,`paddle`: Byte,`fresh`: Byte,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_read_pages_folder(`ptr`: Long,`dir`: RustBuffer.ByValue,`paddle`: Byte,`fresh`: Byte,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_recent_lines(`ptr`: Long,`max`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_recent_lines(`ptr`: Long,`max`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_remove_tv(`ptr`: Long,`id`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_remove_tv(`ptr`: Long,`id`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Byte
-    external fun uniffi_vi_translator_ffi_fn_method_engine_screen_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_screen_json(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_set_target_lang(`ptr`: Long,`code`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_set_target_lang(`ptr`: Long,`code`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_engine_set_tv_on(`ptr`: Long,`id`: RustBuffer.ByValue,`on`: Byte,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_set_tv_on(`ptr`: Long,`id`: RustBuffer.ByValue,`on`: Byte,uniffi_out_err: UniffiRustCallStatus, 
     ): Byte
-    external fun uniffi_vi_translator_ffi_fn_method_engine_start_sync(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_start_sync(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_engine_start_tv_server(`ptr`: Long,`port`: Short,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_start_tv_server(`ptr`: Long,`port`: Short,uniffi_out_err: UniffiRustCallStatus, 
     ): Int
-    external fun uniffi_vi_translator_ffi_fn_method_engine_stop_tv_server(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_stop_tv_server(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_engine_take_snapshot(`ptr`: Long,`rgba`: RustBuffer.ByValue,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_take_snapshot(`ptr`: Long,`rgba`: RustBuffer.ByValue,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_engine_update_config(`ptr`: Long,`patch`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_engine_update_config(`ptr`: Long,`patch`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_clone_enginelistener(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_clone_enginelistener(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_free_enginelistener(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_free_enginelistener(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_vi_translator_ffi_fn_init_callback_vtable_enginelistener(`vtable`: UniffiVTableCallbackInterfaceEngineListener,
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_enginelistener_on_translation(`ptr`: Long,`line`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_enginelistener_on_translation(`ptr`: Long,`line`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_enginelistener_on_screen(`ptr`: Long,`layoutJson`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_enginelistener_on_screen(`ptr`: Long,`layoutJson`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_enginelistener_on_status(`ptr`: Long,`message`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_enginelistener_on_status(`ptr`: Long,`message`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_enginelistener_on_event(`ptr`: Long,`name`: RustBuffer.ByValue,`json`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_enginelistener_on_event(`ptr`: Long,`name`: RustBuffer.ByValue,`json`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_clone_textrecognizer(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_clone_textrecognizer(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_free_textrecognizer(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_free_textrecognizer(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_vi_translator_ffi_fn_init_callback_vtable_textrecognizer(`vtable`: UniffiVTableCallbackInterfaceTextRecognizer,
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_textrecognizer_recognize(`ptr`: Long,`bgra`: RustBuffer.ByValue,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_textrecognizer_recognize(`ptr`: Long,`bgra`: RustBuffer.ByValue,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_textrecognizer_max_dimension(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_textrecognizer_max_dimension(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Int
-    external fun uniffi_vi_translator_ffi_fn_clone_streammeter(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_clone_streammeter(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_free_streammeter(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_free_streammeter(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_constructor_streammeter_new(uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_constructor_streammeter_new(uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_method_streammeter_bad(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_streammeter_bad(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_streammeter_decoded(`ptr`: Long,`micros`: Long,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_streammeter_decoded(`ptr`: Long,`micros`: Long,`width`: Int,`height`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_streammeter_lost(`ptr`: Long,`count`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_streammeter_lost(`ptr`: Long,`count`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_streammeter_received(`ptr`: Long,`bytes`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_streammeter_received(`ptr`: Long,`bytes`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_streammeter_set_names(`ptr`: Long,`codec`: RustBuffer.ByValue,`decoder`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_streammeter_set_names(`ptr`: Long,`codec`: RustBuffer.ByValue,`decoder`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_streammeter_shown(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_streammeter_shown(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_streammeter_snapshot(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_streammeter_snapshot(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_clone_xboxaccount(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_clone_xboxaccount(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_free_xboxaccount(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_free_xboxaccount(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_constructor_xboxaccount_new(`refreshToken`: RustBuffer.ByValue,`listener`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_constructor_xboxaccount_new(`refreshToken`: RustBuffer.ByValue,`listener`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_method_xboxaccount_consoles(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxaccount_consoles(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_xboxaccount_gamertag(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxaccount_gamertag(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_xboxaccount_wake(`ptr`: Long,`consoleId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxaccount_wake(`ptr`: Long,`consoleId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_clone_xboxhomewatch(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_clone_xboxhomewatch(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_free_xboxhomewatch(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_free_xboxhomewatch(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_constructor_xboxhomewatch_new(`account`: Long,`consoleId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_constructor_xboxhomewatch_new(`account`: Long,`consoleId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_method_xboxhomewatch_check(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxhomewatch_check(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_xboxhomewatch_paused(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxhomewatch_paused(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Byte
-    external fun uniffi_vi_translator_ffi_fn_method_xboxhomewatch_resumed(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxhomewatch_resumed(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_clone_xboxsession(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_clone_xboxsession(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_free_xboxsession(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_free_xboxsession(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_constructor_xboxsession_new(`account`: Long,`consoleId`: RustBuffer.ByValue,`resolution`: Int,`tzMinutes`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_constructor_xboxsession_new(`account`: Long,`consoleId`: RustBuffer.ByValue,`resolution`: Int,`tzMinutes`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_method_xboxsession_exchange_ice(`ptr`: Long,`mine`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxsession_exchange_ice(`ptr`: Long,`mine`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_xboxsession_exchange_sdp(`ptr`: Long,`offer`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxsession_exchange_sdp(`ptr`: Long,`offer`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_method_xboxsession_keep_alive(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxsession_keep_alive(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_xboxsession_prepare(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxsession_prepare(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Int
-    external fun uniffi_vi_translator_ffi_fn_method_xboxsession_stop(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxsession_stop(`ptr`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_clone_xboxtokenlistener(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_clone_xboxtokenlistener(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
-    external fun uniffi_vi_translator_ffi_fn_free_xboxtokenlistener(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_free_xboxtokenlistener(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
     external fun uniffi_vi_translator_ffi_fn_init_callback_vtable_xboxtokenlistener(`vtable`: UniffiVTableCallbackInterfaceXboxTokenListener,
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_method_xboxtokenlistener_on_refresh_token(`ptr`: Long,`refreshToken`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_method_xboxtokenlistener_on_refresh_token(`ptr`: Long,`refreshToken`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_func_core_version(uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_core_version(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_languages(uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_languages(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_set_device_translator(`translator`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_set_device_translator(`translator`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun uniffi_vi_translator_ffi_fn_func_ps_console_from_json(`json`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_ps_console_from_json(`json`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_ps_console_json(`console`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_ps_console_json(`console`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_ps_credential(`registKey`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_ps_credential(`registKey`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_ps_link_failure(`log`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_ps_link_failure(`log`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_ps_pin_of(`typed`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_ps_pin_of(`typed`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_ps_valid_account_id(`id`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_ps_valid_account_id(`id`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Byte
-    external fun uniffi_vi_translator_ffi_fn_func_psn_account(`code`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_psn_account(`code`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_psn_account_id_of(`userId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_psn_account_id_of(`userId`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_psn_code_in(`address`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_psn_code_in(`address`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_psn_is_redirect(`address`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_psn_is_redirect(`address`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Byte
-    external fun uniffi_vi_translator_ffi_fn_func_psn_login_url(uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_psn_login_url(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_psn_refusal_in(`address`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_psn_refusal_in(`address`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_stream_stats_line(`stats`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_stream_stats_line(`stats`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_settings_schema(`platform`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_settings_schema(`platform`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_ui_font(`file`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_ui_font(`file`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_ui_font_files(uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_ui_font_files(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_ui_languages(uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_ui_languages(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_ui_phrases(`lang`: RustBuffer.ByValue,`platform`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_ui_phrases(`lang`: RustBuffer.ByValue,`platform`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_authorization_request(uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_authorization_request(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_client_metadata(`seq`: Int,`ms`: Double,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_client_metadata(`seq`: Int,`ms`: Double,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_gamepad_changed(`index`: Byte,`added`: Byte,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_gamepad_changed(`index`: Byte,`added`: Byte,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_gamepad_packet(`seq`: Int,`ms`: Double,`index`: Byte,`pad`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_gamepad_packet(`seq`: Int,`ms`: Double,`index`: Byte,`pad`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_greetings(`installId`: RustBuffer.ByValue,`firstCv`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_greetings(`installId`: RustBuffer.ByValue,`firstCv`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_handshake(`cv`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_handshake(`cv`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_is_handshake_ack(`text`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_is_handshake_ack(`text`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Byte
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_keyframe_request(uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_keyframe_request(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_metadata(`seq`: Int,`ms`: Double,`epochMs`: Int,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_metadata(`seq`: Int,`ms`: Double,`epochMs`: Int,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_poll_code(`deviceCode`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_poll_code(`deviceCode`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_refusal(`detail`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_refusal(`detail`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_request_code(uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_request_code(uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun uniffi_vi_translator_ffi_fn_func_xbox_stereo(`sdp`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun uniffi_vi_translator_ffi_fn_func_xbox_stereo(`sdp`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun ffi_vi_translator_ffi_rustbuffer_alloc(`size`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rustbuffer_alloc(`size`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun ffi_vi_translator_ffi_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
-    external fun ffi_vi_translator_ffi_rustbuffer_free(`buf`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rustbuffer_free(`buf`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
-    external fun ffi_vi_translator_ffi_rustbuffer_reserve(`buf`: RustBuffer.ByValue,`additional`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rustbuffer_reserve(`buf`: RustBuffer.ByValue,`additional`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun ffi_vi_translator_ffi_rust_future_poll_u8(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1261,7 +1261,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_u8(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_u8(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_u8(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Int
     external fun ffi_vi_translator_ffi_rust_future_poll_i8(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1269,7 +1269,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_i8(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_i8(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_i8(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Byte
     external fun ffi_vi_translator_ffi_rust_future_poll_u16(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1277,7 +1277,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_u16(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_u16(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_u16(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Int
     external fun ffi_vi_translator_ffi_rust_future_poll_i16(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1285,7 +1285,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_i16(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_i16(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_i16(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Short
     external fun ffi_vi_translator_ffi_rust_future_poll_u32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1293,7 +1293,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_u32(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_u32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_u32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Int
     external fun ffi_vi_translator_ffi_rust_future_poll_i32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1301,7 +1301,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_i32(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_i32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_i32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Int
     external fun ffi_vi_translator_ffi_rust_future_poll_u64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1309,7 +1309,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_u64(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_u64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_u64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun ffi_vi_translator_ffi_rust_future_poll_i64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1317,7 +1317,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_i64(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_i64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_i64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Long
     external fun ffi_vi_translator_ffi_rust_future_poll_f32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1325,7 +1325,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_f32(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_f32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_f32(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Float
     external fun ffi_vi_translator_ffi_rust_future_poll_f64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1333,7 +1333,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_f64(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_f64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_f64(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Double
     external fun ffi_vi_translator_ffi_rust_future_poll_rust_buffer(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1341,7 +1341,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_rust_buffer(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_rust_buffer(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_rust_buffer(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): RustBuffer.ByValue
     external fun ffi_vi_translator_ffi_rust_future_poll_void(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -1349,10 +1349,10 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_vi_translator_ffi_rust_future_free_void(`handle`: Long,
     ): Unit
-    external fun ffi_vi_translator_ffi_rust_future_complete_void(`handle`: Long,uniffi_out_err: UniffiRustCallStatus,
+    external fun ffi_vi_translator_ffi_rust_future_complete_void(`handle`: Long,uniffi_out_err: UniffiRustCallStatus, 
     ): Unit
 
-
+        
 }
 
 private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
@@ -1735,7 +1735,7 @@ inline fun <T : Disposable?, R> T.use(block: (T) -> R) =
         }
     }
 
-/**
+/** 
  * Placeholder object used to signal that we're constructing an interface with a FFI handle.
  *
  * This is the first argument for interface constructors that input a raw handle. It exists is that
@@ -1746,7 +1746,7 @@ inline fun <T : Disposable?, R> T.use(block: (T) -> R) =
  * */
 object UniffiWithHandle
 
-/**
+/** 
  * Used to instantiate an interface without an actual pointer, for fakes in tests, mostly.
  *
  * @suppress
@@ -2219,9 +2219,9 @@ public object FfiConverterByteArray: FfiConverterRustBuffer<ByteArray> {
  * a sentence of it) at a time: block until it's done.
  */
 public interface DeviceTranslator {
-
+    
     fun `translate`(`text`: kotlin.String, `lang`: kotlin.String): DeviceTranslation
-
+    
     companion object
 }
 
@@ -2338,27 +2338,27 @@ open class DeviceTranslatorImpl: Disposable, AutoCloseable, DeviceTranslator
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_devicetranslator_translate(
         it,
-
+        
         FfiConverterString.lower(`text`),
         FfiConverterString.lower(`lang`),_status)
 }
     }
     )
     }
+    
+
+    
+
+    
 
 
-
-
-
-
-
-
-
+    
+    
     /**
      * @suppress
      */
     companion object
-
+    
 }
 
 
@@ -2542,7 +2542,7 @@ public object FfiConverterTypeDeviceTranslator: FfiConverter<DeviceTranslator, L
  * VI Translator's reading and translating, the translation memory and downloads, and the TV side.
  */
 public interface EngineInterface {
-
+    
     /**
      * Moves the PS5 and Xbox stream resolutions the app kept in its own settings (before they were
      * shared, config.json's `ps5_resolution` / `xbox_resolution`) in, once: call it after `new`
@@ -2550,123 +2550,123 @@ public interface EngineInterface {
      * 1080p for the Xbox on a phone). Later calls change nothing. Saved when anything moved.
      */
     fun `adoptStreamResolutions`(`ps5`: kotlin.UInt, `xbox`: kotlin.UInt)
-
+    
     /**
      * The settings, as JSON (the desktop's config.json; with its keys and passwords).
      */
     fun `configJson`(): kotlin.String
-
+    
     /**
      * The TVs on the home network waiting to be connected (a couple of seconds).
      */
     fun `findTvs`(): List<FoundTv>
-
+    
     /**
      * The fonts bundled with the pages (what an area's `font_family` can be).
      */
     fun `fontList`(): List<kotlin.String>
-
+    
     /**
      * The game the profile in use is for ("gta6" …).
      */
     fun `game`(): kotlin.String
-
+    
     /**
      * The games the core knows (GTA VI first; the server can add more with a layout update).
      */
     fun `games`(): List<Game>
-
+    
     /**
      * This phone's address on the home network (what TVs reach it at), if it has one.
      */
     fun `homeAddress`(): kotlin.String?
-
+    
     /**
      * The live page on the home network (served by the TV page server while the settings'
      * `lan_page` is on): {"enabled", "running", "url", "qr" (SVG), "error"}.
      */
     fun `lanInfo`(): kotlin.String
-
+    
     /**
      * The connected TVs.
      */
     fun `listTvs`(): List<TvInfo>
-
+    
     /**
      * The TV page for this phone's own preview, exactly as the TVs draw it:
      * http://127.0.0.1:<port>/tv?t=<key> (a key for this run only, not a connected TV). None while
      * the TV page server isn't running.
      */
     fun `localViewerUrl`(): kotlin.String?
-
+    
     /**
      * Forget everything the translation memory learned (the downloaded reviewed translations stay).
      */
     fun `memoryClear`()
-
+    
     /**
      * The translation memory: {"entries", "reviewed", "hits", "misses", …}.
      */
     fun `memoryStatsJson`(): kotlin.String
-
+    
     /**
      * No picture right now (the stream stopped): what's shown goes once that lasts. How long to wait (ms).
      */
     fun `noPicture`(): kotlin.ULong
-
+    
     /**
      * What the overlays show now (the JSON the TV page draws: areas, style, shown lines, the game page).
      */
     fun `overlayStateJson`(): kotlin.String
-
+    
     /**
      * The game pages a game's script has, and the switches it declares (Game pages):
      * {"pages": [{"id", "option"}], "options": [{"id", "name", "about", "on"}]}.
      */
     fun `pageOptions`(`game`: kotlin.String): kotlin.String
-
+    
     /**
      * Connect the TV at `address` (from `find_tvs`, or an IP address alone: the TV app's port is
      * added) with the code it shows; `device_name` is what
      * the TV shows as connected to ("Pixel 9"). Its name. Also told as the "tv-paired" event.
      */
     fun `pairTv`(`address`: kotlin.String, `code`: kotlin.String, `deviceName`: kotlin.String): kotlin.String
-
+    
     /**
      * How the engine keeps up over the last minute: {"read", "translate", "ready"} ms (or null).
      */
     fun `perfJson`(): kotlin.String
-
+    
     /**
      * Get ready for this game (one of `games`) and language (one of `languages`): its profile and
      * language in use, and its translations and layouts kept up to date (`start_sync`).
      */
     fun `prepare`(`game`: kotlin.String, `language`: kotlin.String)
-
+    
     /**
      * Read each area from the crops and words the app's own OCR read (no game pages: they need
      * the whole frame). An enabled area missing from `areas` reads as empty. How long to wait (ms).
      */
     fun `processAreas`(`frameWidth`: kotlin.UInt, `frameHeight`: kotlin.UInt, `areas`: List<AreaWords>): kotlin.ULong
-
+    
     /**
      * Read a frame of the game picture (RGBA, rows `width * 4` bytes) with the app's recognizer:
      * every area, and the game's pages. Returns how long to wait before the next frame (ms).
      */
     fun `processFrame`(`rgba`: kotlin.ByteArray, `width`: kotlin.UInt, `height`: kotlin.UInt): kotlin.ULong
-
+    
     /**
      * The same as `process_frame`, the picture read from the app's own memory (`address`, `len` bytes): handed over
      * as a ByteArray, the bridge copied a 1080p frame's 8 MB a byte at a time, about 50 ms on a phone; read from where
      * it is, one copy of a few ms. The app keeps that memory as it is until this returns.
      */
     fun `processFrameAt`(`address`: kotlin.ULong, `len`: kotlin.ULong, `width`: kotlin.UInt, `height`: kotlin.UInt): kotlin.ULong
-
+    
     /**
      * The areas of the frame the engine reads (the profile in use), as fractions of the frame.
      */
     fun `readAreas`(): List<ReadArea>
-
+    
     /**
      * Debug builds: what the game's pages script reads on every saved frame (PNG or JPEG) in `dir`, a
      * line a page (as the desktop's `--read-pages`), with the phone's reader for the pages' text, or
@@ -2674,47 +2674,47 @@ public interface EngineInterface {
      * frame read by a script just loaded (see `pagescript::read_folder`). Slow: call it off the UI thread.
      */
     fun `readPagesFolder`(`dir`: kotlin.String, `paddle`: kotlin.Boolean, `fresh`: kotlin.Boolean): kotlin.String
-
+    
     /**
      * The lines shown lately, newest last (at most `max`; the engine keeps 200).
      */
     fun `recentLines`(`max`: kotlin.UInt): List<RecentLine>
-
+    
     /**
      * Disconnect a TV: its key stops working, and the TV shows a new code.
      */
     fun `removeTv`(`id`: kotlin.String): kotlin.Boolean
-
+    
     /**
      * The game page on show now, for a view opened after it appeared: {"layout", "reason"}.
      */
     fun `screenJson`(): kotlin.String
-
+    
     /**
      * The language the game is translated into ("ar", "fr" …: see `languages`).
      */
     fun `setTargetLang`(`code`: kotlin.String)
-
+    
     /**
      * Switch a connected TV's translations on or off at once, while translating (kept with the
      * TV). False when there's no such TV.
      */
     fun `setTvOn`(`id`: kotlin.String, `on`: kotlin.Boolean): kotlin.Boolean
-
+    
     /**
      * Keep the reviewed translations and layouts for the game and language in use up to date
      * (from https://vitranslator.app, in the background; what was downloaded before is used at once).
      */
     fun `startSync`()
-
+    
     /**
      * Serve the TV page on the home network at `port` (the desktop's is 8791), so connected TVs
      * draw the overlays. The port it listens on.
      */
     fun `startTvServer`(`port`: kotlin.UShort): kotlin.UShort
-
+    
     fun `stopTvServer`()
-
+    
     /**
      * Translate the whole picture now, as the desktop's Snapshot button does (RGBA, rows `width * 4`
      * bytes): the snapshot service in the settings (`snap_service`, else `engine`), the reviewed
@@ -2723,13 +2723,13 @@ public interface EngineInterface {
      * "blocks" [{"rect", "en", "segs", "lines", "align", "fg", "bg", …}], "service", "lang", "rtl", "ms"}.
      */
     fun `takeSnapshot`(`rgba`: kotlin.ByteArray, `width`: kotlin.UInt, `height`: kotlin.UInt): kotlin.String
-
+    
     /**
      * Change some settings: `patch` is a JSON object of the settings to change (as in
      * `config_json`), e.g. `{"target_lang": "fr", "engine": "deepl", "deepl_key": "…"}`. Saved.
      */
     fun `updateConfig`(`patch`: kotlin.String)
-
+    
     companion object
 }
 
@@ -2765,11 +2765,11 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
      * `db_dir`: where the translation memory is kept (may be the same folder).
      */
     constructor(`dataDir`: kotlin.String, `dbDir`: kotlin.String, `recognizer`: TextRecognizer, `listener`: EngineListener) :
-        this(UniffiWithHandle,
+        this(UniffiWithHandle, 
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_constructor_engine_new(
-
-
+    
+        
         FfiConverterString.lower(`dataDir`),
         FfiConverterString.lower(`dbDir`),
         FfiConverterTypeTextRecognizer.lower(`recognizer`),
@@ -2853,7 +2853,7 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
         }
     }
 
-
+    
     /**
      * Moves the PS5 and Xbox stream resolutions the app kept in its own settings (before they were
      * shared, config.json's `ps5_resolution` / `xbox_resolution`) in, once: call it after `new`
@@ -2861,20 +2861,20 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
      * 1080p for the Xbox on a phone). Later calls change nothing. Saved when anything moved.
      */
     @Throws(CoreException::class)override fun `adoptStreamResolutions`(`ps5`: kotlin.UInt, `xbox`: kotlin.UInt)
-        =
+        = 
     callWithHandle {
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_adopt_stream_resolutions(
         it,
-
+        
         FfiConverterUInt.lower(`ps5`),
         FfiConverterUInt.lower(`xbox`),_status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * The settings, as JSON (the desktop's config.json; with its keys and passwords).
      */override fun `configJson`(): kotlin.String {
@@ -2888,9 +2888,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The TVs on the home network waiting to be connected (a couple of seconds).
      */override fun `findTvs`(): List<FoundTv> {
@@ -2904,9 +2904,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The fonts bundled with the pages (what an area's `font_family` can be).
      */override fun `fontList`(): List<kotlin.String> {
@@ -2920,9 +2920,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The game the profile in use is for ("gta6" …).
      */override fun `game`(): kotlin.String {
@@ -2936,9 +2936,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The games the core knows (GTA VI first; the server can add more with a layout update).
      */override fun `games`(): List<Game> {
@@ -2952,9 +2952,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * This phone's address on the home network (what TVs reach it at), if it has one.
      */override fun `homeAddress`(): kotlin.String? {
@@ -2968,9 +2968,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The live page on the home network (served by the TV page server while the settings'
      * `lan_page` is on): {"enabled", "running", "url", "qr" (SVG), "error"}.
@@ -2985,9 +2985,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The connected TVs.
      */override fun `listTvs`(): List<TvInfo> {
@@ -3001,9 +3001,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The TV page for this phone's own preview, exactly as the TVs draw it:
      * http://127.0.0.1:<port>/tv?t=<key> (a key for this run only, not a connected TV). None while
@@ -3019,13 +3019,13 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * Forget everything the translation memory learned (the downloaded reviewed translations stay).
      */override fun `memoryClear`()
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_memory_clear(
@@ -3033,10 +3033,10 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
         _status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * The translation memory: {"entries", "reviewed", "hits", "misses", …}.
      */override fun `memoryStatsJson`(): kotlin.String {
@@ -3050,9 +3050,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * No picture right now (the stream stopped): what's shown goes once that lasts. How long to wait (ms).
      */
@@ -3067,9 +3067,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * What the overlays show now (the JSON the TV page draws: areas, style, shown lines, the game page).
      */override fun `overlayStateJson`(): kotlin.String {
@@ -3083,9 +3083,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The game pages a game's script has, and the switches it declares (Game pages):
      * {"pages": [{"id", "option"}], "options": [{"id", "name", "about", "on"}]}.
@@ -3095,15 +3095,15 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_page_options(
         it,
-
+        
         FfiConverterString.lower(`game`),_status)
 }
     }
     )
     }
+    
 
-
-
+    
     /**
      * Connect the TV at `address` (from `find_tvs`, or an IP address alone: the TV app's port is
      * added) with the code it shows; `device_name` is what
@@ -3115,7 +3115,7 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCallWithError(PairException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_pair_tv(
         it,
-
+        
         FfiConverterString.lower(`address`),
         FfiConverterString.lower(`code`),
         FfiConverterString.lower(`deviceName`),_status)
@@ -3123,9 +3123,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * How the engine keeps up over the last minute: {"read", "translate", "ready"} ms (or null).
      */override fun `perfJson`(): kotlin.String {
@@ -3139,28 +3139,28 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * Get ready for this game (one of `games`) and language (one of `languages`): its profile and
      * language in use, and its translations and layouts kept up to date (`start_sync`).
      */
     @Throws(CoreException::class)override fun `prepare`(`game`: kotlin.String, `language`: kotlin.String)
-        =
+        = 
     callWithHandle {
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_prepare(
         it,
-
+        
         FfiConverterString.lower(`game`),
         FfiConverterString.lower(`language`),_status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * Read each area from the crops and words the app's own OCR read (no game pages: they need
      * the whole frame). An enabled area missing from `areas` reads as empty. How long to wait (ms).
@@ -3171,7 +3171,7 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_process_areas(
         it,
-
+        
         FfiConverterUInt.lower(`frameWidth`),
         FfiConverterUInt.lower(`frameHeight`),
         FfiConverterSequenceTypeAreaWords.lower(`areas`),_status)
@@ -3179,9 +3179,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * Read a frame of the game picture (RGBA, rows `width * 4` bytes) with the app's recognizer:
      * every area, and the game's pages. Returns how long to wait before the next frame (ms).
@@ -3192,7 +3192,7 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_process_frame(
         it,
-
+        
         FfiConverterByteArray.lower(`rgba`),
         FfiConverterUInt.lower(`width`),
         FfiConverterUInt.lower(`height`),_status)
@@ -3200,9 +3200,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The same as `process_frame`, the picture read from the app's own memory (`address`, `len` bytes): handed over
      * as a ByteArray, the bridge copied a 1080p frame's 8 MB a byte at a time, about 50 ms on a phone; read from where
@@ -3214,7 +3214,7 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_process_frame_at(
         it,
-
+        
         FfiConverterULong.lower(`address`),
         FfiConverterULong.lower(`len`),
         FfiConverterUInt.lower(`width`),
@@ -3223,9 +3223,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The areas of the frame the engine reads (the profile in use), as fractions of the frame.
      */override fun `readAreas`(): List<ReadArea> {
@@ -3239,9 +3239,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * Debug builds: what the game's pages script reads on every saved frame (PNG or JPEG) in `dir`, a
      * line a page (as the desktop's `--read-pages`), with the phone's reader for the pages' text, or
@@ -3253,7 +3253,7 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_read_pages_folder(
         it,
-
+        
         FfiConverterString.lower(`dir`),
         FfiConverterBoolean.lower(`paddle`),
         FfiConverterBoolean.lower(`fresh`),_status)
@@ -3261,9 +3261,9 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The lines shown lately, newest last (at most `max`; the engine keeps 200).
      */override fun `recentLines`(`max`: kotlin.UInt): List<RecentLine> {
@@ -3272,15 +3272,15 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_recent_lines(
         it,
-
+        
         FfiConverterUInt.lower(`max`),_status)
 }
     }
     )
     }
+    
 
-
-
+    
     /**
      * Disconnect a TV: its key stops working, and the TV shows a new code.
      */override fun `removeTv`(`id`: kotlin.String): kotlin.Boolean {
@@ -3289,15 +3289,15 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_remove_tv(
         it,
-
+        
         FfiConverterString.lower(`id`),_status)
 }
     }
     )
     }
+    
 
-
-
+    
     /**
      * The game page on show now, for a view opened after it appeared: {"layout", "reason"}.
      */override fun `screenJson`(): kotlin.String {
@@ -3311,26 +3311,26 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The language the game is translated into ("ar", "fr" …: see `languages`).
      */
     @Throws(CoreException::class)override fun `setTargetLang`(`code`: kotlin.String)
-        =
+        = 
     callWithHandle {
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_set_target_lang(
         it,
-
+        
         FfiConverterString.lower(`code`),_status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * Switch a connected TV's translations on or off at once, while translating (kept with the
      * TV). False when there's no such TV.
@@ -3340,21 +3340,21 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_set_tv_on(
         it,
-
+        
         FfiConverterString.lower(`id`),
         FfiConverterBoolean.lower(`on`),_status)
 }
     }
     )
     }
+    
 
-
-
+    
     /**
      * Keep the reviewed translations and layouts for the game and language in use up to date
      * (from https://vitranslator.app, in the background; what was downloaded before is used at once).
      */override fun `startSync`()
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_start_sync(
@@ -3362,10 +3362,10 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
         _status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * Serve the TV page on the home network at `port` (the desktop's is 8791), so connected TVs
      * draw the overlays. The port it listens on.
@@ -3376,16 +3376,16 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_start_tv_server(
         it,
-
+        
         FfiConverterUShort.lower(`port`),_status)
 }
     }
     )
     }
-
+    
 
     override fun `stopTvServer`()
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_stop_tv_server(
@@ -3393,10 +3393,10 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
         _status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * Translate the whole picture now, as the desktop's Snapshot button does (RGBA, rows `width * 4`
      * bytes): the snapshot service in the settings (`snap_service`, else `engine`), the reviewed
@@ -3410,7 +3410,7 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_take_snapshot(
         it,
-
+        
         FfiConverterByteArray.lower(`rgba`),
         FfiConverterUInt.lower(`width`),
         FfiConverterUInt.lower(`height`),_status)
@@ -3418,38 +3418,38 @@ open class Engine: Disposable, AutoCloseable, EngineInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * Change some settings: `patch` is a JSON object of the settings to change (as in
      * `config_json`), e.g. `{"target_lang": "fr", "engine": "deepl", "deepl_key": "…"}`. Saved.
      */
     @Throws(CoreException::class)override fun `updateConfig`(`patch`: kotlin.String)
-        =
+        = 
     callWithHandle {
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_engine_update_config(
         it,
-
+        
         FfiConverterString.lower(`patch`),_status)
 }
     }
+    
+    
+
+    
+
+    
 
 
-
-
-
-
-
-
-
-
+    
+    
     /**
      * @suppress
      */
     companion object
-
+    
 }
 
 
@@ -3576,28 +3576,28 @@ public object FfiConverterTypeEngine: FfiConverter<Engine, Long> {
  * What the engine tells the app. Called from the engine's threads: hop to the UI thread to show it.
  */
 public interface EngineListener {
-
+    
     /**
      * a line to show, or an area to clear, at the time the desktop's overlays would
      */
     fun `onTranslation`(`line`: TranslatedLine)
-
+    
     /**
      * a game page to show (its layout, JSON), or None when it's gone
      */
     fun `onScreen`(`layoutJson`: kotlin.String?)
-
+    
     /**
      * a status line ("Downloading …", an OCR or translator problem)
      */
     fun `onStatus`(`message`: kotlin.String)
-
+    
     /**
      * anything else: "config" (the settings changed: a layout update), "pages" (the game's pages
      * script changed), "tv-paired" ({"name"} or {"error"}); `json` is its payload
      */
     fun `onEvent`(`name`: kotlin.String, `json`: kotlin.String)
-
+    
     companion object
 }
 
@@ -3705,84 +3705,84 @@ open class EngineListenerImpl: Disposable, AutoCloseable, EngineListener
         }
     }
 
-
+    
     /**
      * a line to show, or an area to clear, at the time the desktop's overlays would
      */override fun `onTranslation`(`line`: TranslatedLine)
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_enginelistener_on_translation(
         it,
-
+        
         FfiConverterTypeTranslatedLine.lower(`line`),_status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * a game page to show (its layout, JSON), or None when it's gone
      */override fun `onScreen`(`layoutJson`: kotlin.String?)
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_enginelistener_on_screen(
         it,
-
+        
         FfiConverterOptionalString.lower(`layoutJson`),_status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * a status line ("Downloading …", an OCR or translator problem)
      */override fun `onStatus`(`message`: kotlin.String)
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_enginelistener_on_status(
         it,
-
+        
         FfiConverterString.lower(`message`),_status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * anything else: "config" (the settings changed: a layout update), "pages" (the game's pages
      * script changed), "tv-paired" ({"name"} or {"error"}); `json` is its payload
      */override fun `onEvent`(`name`: kotlin.String, `json`: kotlin.String)
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_enginelistener_on_event(
         it,
-
+        
         FfiConverterString.lower(`name`),
         FfiConverterString.lower(`json`),_status)
 }
     }
+    
+    
+
+    
+
+    
 
 
-
-
-
-
-
-
-
-
+    
+    
     /**
      * @suppress
      */
     companion object
-
+    
 }
 
 
@@ -4006,42 +4006,42 @@ public object FfiConverterTypeEngineListener: FfiConverter<EngineListener, Long>
  * is a few atomic adds).
  */
 public interface StreamMeterInterface {
-
+    
     /**
      * The decoder couldn't read a picture.
      */
     fun `bad`()
-
+    
     /**
      * The decoder made a `width` × `height` picture in `micros`.
      */
     fun `decoded`(`micros`: kotlin.ULong, `width`: kotlin.UInt, `height`: kotlin.UInt)
-
+    
     /**
      * `count` pictures were lost on the way.
      */
     fun `lost`(`count`: kotlin.ULong)
-
+    
     /**
      * An encoded picture of `bytes` arrived.
      */
     fun `received`(`bytes`: kotlin.ULong)
-
+    
     /**
      * The codec ("H.264", "H.265") and the decoder in use, as the line names them.
      */
     fun `setNames`(`codec`: kotlin.String, `decoder`: kotlin.String)
-
+    
     /**
      * A picture went on to the preview.
      */
     fun `shown`()
-
+    
     /**
      * The rates since the last snapshot and the totals (take one about once a second).
      */
     fun `snapshot`(): StreamStats
-
+    
     companion object
 }
 
@@ -4074,10 +4074,10 @@ open class StreamMeter: Disposable, AutoCloseable, StreamMeterInterface
         this.cleanable = null
     }
     constructor() :
-        this(UniffiWithHandle,
+        this(UniffiWithHandle, 
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_constructor_streammeter_new(
-
+    
         _status)
 }
     )
@@ -4158,11 +4158,11 @@ open class StreamMeter: Disposable, AutoCloseable, StreamMeterInterface
         }
     }
 
-
+    
     /**
      * The decoder couldn't read a picture.
      */override fun `bad`()
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_streammeter_bad(
@@ -4170,81 +4170,81 @@ open class StreamMeter: Disposable, AutoCloseable, StreamMeterInterface
         _status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * The decoder made a `width` × `height` picture in `micros`.
      */override fun `decoded`(`micros`: kotlin.ULong, `width`: kotlin.UInt, `height`: kotlin.UInt)
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_streammeter_decoded(
         it,
-
+        
         FfiConverterULong.lower(`micros`),
         FfiConverterUInt.lower(`width`),
         FfiConverterUInt.lower(`height`),_status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * `count` pictures were lost on the way.
      */override fun `lost`(`count`: kotlin.ULong)
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_streammeter_lost(
         it,
-
+        
         FfiConverterULong.lower(`count`),_status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * An encoded picture of `bytes` arrived.
      */override fun `received`(`bytes`: kotlin.ULong)
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_streammeter_received(
         it,
-
+        
         FfiConverterULong.lower(`bytes`),_status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * The codec ("H.264", "H.265") and the decoder in use, as the line names them.
      */override fun `setNames`(`codec`: kotlin.String, `decoder`: kotlin.String)
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_streammeter_set_names(
         it,
-
+        
         FfiConverterString.lower(`codec`),
         FfiConverterString.lower(`decoder`),_status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * A picture went on to the preview.
      */override fun `shown`()
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_streammeter_shown(
@@ -4252,10 +4252,10 @@ open class StreamMeter: Disposable, AutoCloseable, StreamMeterInterface
         _status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * The rates since the last snapshot and the totals (take one about once a second).
      */override fun `snapshot`(): StreamStats {
@@ -4269,20 +4269,20 @@ open class StreamMeter: Disposable, AutoCloseable, StreamMeterInterface
     }
     )
     }
+    
+
+    
+
+    
 
 
-
-
-
-
-
-
-
+    
+    
     /**
      * @suppress
      */
     companion object
-
+    
 }
 
 
@@ -4413,14 +4413,14 @@ public object FfiConverterTypeStreamMeter: FfiConverter<StreamMeter, Long> {
  * when it fails.
  */
 public interface TextRecognizer {
-
+    
     fun `recognize`(`bgra`: kotlin.ByteArray, `width`: kotlin.UInt, `height`: kotlin.UInt): List<OcrWord>
-
+    
     /**
      * The largest picture side it takes (bigger pictures are halved until they fit).
      */
     fun `maxDimension`(): kotlin.UInt
-
+    
     companion object
 }
 
@@ -4538,7 +4538,7 @@ open class TextRecognizerImpl: Disposable, AutoCloseable, TextRecognizer
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_textrecognizer_recognize(
         it,
-
+        
         FfiConverterByteArray.lower(`bgra`),
         FfiConverterUInt.lower(`width`),
         FfiConverterUInt.lower(`height`),_status)
@@ -4546,9 +4546,9 @@ open class TextRecognizerImpl: Disposable, AutoCloseable, TextRecognizer
     }
     )
     }
+    
 
-
-
+    
     /**
      * The largest picture side it takes (bigger pictures are halved until they fit).
      */override fun `maxDimension`(): kotlin.UInt {
@@ -4562,20 +4562,20 @@ open class TextRecognizerImpl: Disposable, AutoCloseable, TextRecognizer
     }
     )
     }
+    
+
+    
+
+    
 
 
-
-
-
-
-
-
-
+    
+    
     /**
      * @suppress
      */
     companion object
-
+    
 }
 
 
@@ -4772,22 +4772,22 @@ public object FfiConverterTypeTextRecognizer: FfiConverter<TextRecognizer, Long>
  * A signed-in Microsoft account (its refresh token), and the tokens made from it while it lives.
  */
 public interface XboxAccountInterface {
-
+    
     /**
      * The consoles the account can stream from (from the first region that lists any).
      */
     fun `consoles`(): List<XboxConsoleInfo>
-
+    
     /**
      * The account's gamertag (to show who is signed in).
      */
     fun `gamertag`(): kotlin.String
-
+    
     /**
      * Wakes the console from sleep (Xbox's own remote power-on).
      */
     fun `wake`(`consoleId`: kotlin.String)
-
+    
     companion object
 }
 
@@ -4822,11 +4822,11 @@ open class XboxAccount: Disposable, AutoCloseable, XboxAccountInterface
      * The account as the app saved it (Microsoft's refresh token).
      */
     constructor(`refreshToken`: kotlin.String, `listener`: XboxTokenListener) :
-        this(UniffiWithHandle,
+        this(UniffiWithHandle, 
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_constructor_xboxaccount_new(
-
-
+    
+        
         FfiConverterString.lower(`refreshToken`),
         FfiConverterTypeXboxTokenListener.lower(`listener`),_status)
 }
@@ -4908,7 +4908,7 @@ open class XboxAccount: Disposable, AutoCloseable, XboxAccountInterface
         }
     }
 
-
+    
     /**
      * The consoles the account can stream from (from the first region that lists any).
      */
@@ -4923,9 +4923,9 @@ open class XboxAccount: Disposable, AutoCloseable, XboxAccountInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The account's gamertag (to show who is signed in).
      */
@@ -4940,37 +4940,37 @@ open class XboxAccount: Disposable, AutoCloseable, XboxAccountInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * Wakes the console from sleep (Xbox's own remote power-on).
      */
     @Throws(XboxException::class)override fun `wake`(`consoleId`: kotlin.String)
-        =
+        = 
     callWithHandle {
     uniffiRustCallWithError(XboxException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_xboxaccount_wake(
         it,
-
+        
         FfiConverterString.lower(`consoleId`),_status)
 }
     }
+    
+    
+
+    
+
+    
 
 
-
-
-
-
-
-
-
-
+    
+    
     /**
      * @suppress
      */
     companion object
-
+    
 }
 
 
@@ -5101,19 +5101,19 @@ public object FfiConverterTypeXboxAccount: FfiConverter<XboxAccount, Long> {
  * itself.
  */
 public interface XboxHomeWatchInterface {
-
+    
     /**
      * Asks the console which app is in front (blocking: up to 20 s) and decides.
      */
     fun `check`(): XboxHomeCheck
-
+    
     fun `paused`(): kotlin.Boolean
-
+    
     /**
      * The stream was started again by the app itself (not on `Resume`).
      */
     fun `resumed`()
-
+    
     companion object
 }
 
@@ -5149,11 +5149,11 @@ open class XboxHomeWatch: Disposable, AutoCloseable, XboxHomeWatchInterface
         this.cleanable = null
     }
     constructor(`account`: XboxAccount, `consoleId`: kotlin.String) :
-        this(UniffiWithHandle,
+        this(UniffiWithHandle, 
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_constructor_xboxhomewatch_new(
-
-
+    
+        
         FfiConverterTypeXboxAccount.lower(`account`),
         FfiConverterString.lower(`consoleId`),_status)
 }
@@ -5235,7 +5235,7 @@ open class XboxHomeWatch: Disposable, AutoCloseable, XboxHomeWatchInterface
         }
     }
 
-
+    
     /**
      * Asks the console which app is in front (blocking: up to 20 s) and decides.
      */override fun `check`(): XboxHomeCheck {
@@ -5249,7 +5249,7 @@ open class XboxHomeWatch: Disposable, AutoCloseable, XboxHomeWatchInterface
     }
     )
     }
-
+    
 
     override fun `paused`(): kotlin.Boolean {
             return FfiConverterBoolean.lift(
@@ -5262,13 +5262,13 @@ open class XboxHomeWatch: Disposable, AutoCloseable, XboxHomeWatchInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * The stream was started again by the app itself (not on `Resume`).
      */override fun `resumed`()
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_xboxhomewatch_resumed(
@@ -5276,21 +5276,21 @@ open class XboxHomeWatch: Disposable, AutoCloseable, XboxHomeWatchInterface
         _status)
 }
     }
+    
+    
+
+    
+
+    
 
 
-
-
-
-
-
-
-
-
+    
+    
     /**
      * @suppress
      */
     companion object
-
+    
 }
 
 
@@ -5418,37 +5418,37 @@ public object FfiConverterTypeXboxHomeWatch: FfiConverter<XboxHomeWatch, Long> {
  * `stop` ends it (and a `prepare` still waiting).
  */
 public interface XboxSessionInterface {
-
+    
     /**
      * Sends the peer's network candidates (all it gathered); the console's, with the IPv4 ones its
      * Teredo address stands for, ready to add to the peer (lines without "a=", no end markers).
      */
     fun `exchangeIce`(`mine`: List<XboxCandidate>): List<XboxCandidate>
-
+    
     /**
      * Sends the peer's WebRTC offer (as set as its local description: `xbox_stereo` it first);
      * the console's answer SDP (up to 30 s).
      */
     fun `exchangeSdp`(`offer`: kotlin.String): kotlin.String
-
+    
     /**
      * Tells Microsoft the stream is still watched (every `prepare`'s seconds).
      */
     fun `keepAlive`()
-
+    
     /**
      * Starts the session and waits for the console to be ready for the peer: Remote Play's login,
      * the console (woken first when it sleeps: up to 45 s), the session, the console's sign-in
      * (up to 90 s). The seconds between keep-alives (`keep_alive`).
      */
     fun `prepare`(): kotlin.UInt
-
+    
     /**
      * Ends the session on Microsoft's side (quietly: the console may have ended it already), and a
      * `prepare` still waiting.
      */
     fun `stop`()
-
+    
     companion object
 }
 
@@ -5485,11 +5485,11 @@ open class XboxSession: Disposable, AutoCloseable, XboxSessionInterface
      * picks the stream's size by the system the client says it is), in the phone's time zone.
      */
     constructor(`account`: XboxAccount, `consoleId`: kotlin.String, `resolution`: kotlin.UInt, `tzMinutes`: kotlin.Int) :
-        this(UniffiWithHandle,
+        this(UniffiWithHandle, 
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_constructor_xboxsession_new(
-
-
+    
+        
         FfiConverterTypeXboxAccount.lower(`account`),
         FfiConverterString.lower(`consoleId`),
         FfiConverterUInt.lower(`resolution`),
@@ -5573,7 +5573,7 @@ open class XboxSession: Disposable, AutoCloseable, XboxSessionInterface
         }
     }
 
-
+    
     /**
      * Sends the peer's network candidates (all it gathered); the console's, with the IPv4 ones its
      * Teredo address stands for, ready to add to the peer (lines without "a=", no end markers).
@@ -5584,15 +5584,15 @@ open class XboxSession: Disposable, AutoCloseable, XboxSessionInterface
     uniffiRustCallWithError(XboxException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_xboxsession_exchange_ice(
         it,
-
+        
         FfiConverterSequenceTypeXboxCandidate.lower(`mine`),_status)
 }
     }
     )
     }
+    
 
-
-
+    
     /**
      * Sends the peer's WebRTC offer (as set as its local description: `xbox_stereo` it first);
      * the console's answer SDP (up to 30 s).
@@ -5603,20 +5603,20 @@ open class XboxSession: Disposable, AutoCloseable, XboxSessionInterface
     uniffiRustCallWithError(XboxException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_xboxsession_exchange_sdp(
         it,
-
+        
         FfiConverterString.lower(`offer`),_status)
 }
     }
     )
     }
+    
 
-
-
+    
     /**
      * Tells Microsoft the stream is still watched (every `prepare`'s seconds).
      */
     @Throws(XboxException::class)override fun `keepAlive`()
-        =
+        = 
     callWithHandle {
     uniffiRustCallWithError(XboxException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_xboxsession_keep_alive(
@@ -5624,10 +5624,10 @@ open class XboxSession: Disposable, AutoCloseable, XboxSessionInterface
         _status)
 }
     }
+    
+    
 
-
-
-
+    
     /**
      * Starts the session and waits for the console to be ready for the peer: Remote Play's login,
      * the console (woken first when it sleeps: up to 45 s), the session, the console's sign-in
@@ -5644,14 +5644,14 @@ open class XboxSession: Disposable, AutoCloseable, XboxSessionInterface
     }
     )
     }
+    
 
-
-
+    
     /**
      * Ends the session on Microsoft's side (quietly: the console may have ended it already), and a
      * `prepare` still waiting.
      */override fun `stop`()
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_xboxsession_stop(
@@ -5659,21 +5659,21 @@ open class XboxSession: Disposable, AutoCloseable, XboxSessionInterface
         _status)
 }
     }
+    
+    
+
+    
+
+    
 
 
-
-
-
-
-
-
-
-
+    
+    
     /**
      * @suppress
      */
     companion object
-
+    
 }
 
 
@@ -5800,9 +5800,9 @@ public object FfiConverterTypeXboxSession: FfiConverter<XboxSession, Long> {
  * Told each new refresh token Microsoft gives (the app keeps it in place of the old one).
  */
 public interface XboxTokenListener {
-
+    
     fun `onRefreshToken`(`refreshToken`: kotlin.String)
-
+    
     companion object
 }
 
@@ -5911,30 +5911,30 @@ open class XboxTokenListenerImpl: Disposable, AutoCloseable, XboxTokenListener
     }
 
     override fun `onRefreshToken`(`refreshToken`: kotlin.String)
-        =
+        = 
     callWithHandle {
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_method_xboxtokenlistener_on_refresh_token(
         it,
-
+        
         FfiConverterString.lower(`refreshToken`),_status)
 }
     }
+    
+    
+
+    
+
+    
 
 
-
-
-
-
-
-
-
-
+    
+    
     /**
      * @suppress
      */
     companion object
-
+    
 }
 
 
@@ -6024,29 +6024,29 @@ public object FfiConverterTypeXboxTokenListener: FfiConverter<XboxTokenListener,
  */
 data class AreaWords (
     var `areaId`: kotlin.String
-    ,
+    , 
     /**
      * the crop, RGBA (rows `crop_width * 4` bytes)
      */
     var `cropRgba`: kotlin.ByteArray
-    ,
+    , 
     var `cropWidth`: kotlin.UInt
-    ,
+    , 
     var `cropHeight`: kotlin.UInt
-    ,
+    , 
     var `words`: List<CropWord>
-    ,
+    , 
     /**
      * the reading is settled (false: text still fading in; it waits longer)
      */
     var `sure`: kotlin.Boolean
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6091,23 +6091,23 @@ public object FfiConverterTypeAreaWords: FfiConverterRustBuffer<AreaWords> {
  */
 data class CropWord (
     var `text`: kotlin.String
-    ,
+    , 
     var `line`: kotlin.UInt
-    ,
+    , 
     var `x`: kotlin.UInt
-    ,
+    , 
     var `y`: kotlin.UInt
-    ,
+    , 
     var `w`: kotlin.UInt
-    ,
+    , 
     var `h`: kotlin.UInt
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6153,15 +6153,15 @@ public object FfiConverterTypeCropWord: FfiConverterRustBuffer<CropWord> {
  */
 data class DeviceTranslation (
     var `text`: kotlin.String
-    ,
+    , 
     var `error`: kotlin.String?
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6197,22 +6197,22 @@ data class FoundTv (
      * where to reach it ("192.168.1.20:8792", or "offered:<id>" for a Samsung TV that offered its code)
      */
     var `address`: kotlin.String
-    ,
+    , 
     var `id`: kotlin.String
-    ,
+    , 
     var `name`: kotlin.String
-    ,
+    , 
     /**
      * already connected to this phone
      */
     var `connected`: kotlin.Boolean
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6251,15 +6251,15 @@ public object FfiConverterTypeFoundTv: FfiConverterRustBuffer<FoundTv> {
  */
 data class Game (
     var `id`: kotlin.String
-    ,
+    , 
     var `name`: kotlin.String
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6289,19 +6289,19 @@ public object FfiConverterTypeGame: FfiConverterRustBuffer<Game> {
 
 data class Language (
     var `code`: kotlin.String
-    ,
+    , 
     var `name`: kotlin.String
-    ,
+    , 
     var `native`: kotlin.String
-    ,
+    , 
     var `rtl`: kotlin.Boolean
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6343,23 +6343,23 @@ data class OcrWord (
      * which text line it is on (0 = the first line the recognizer found)
      */
     var `line`: kotlin.UInt
-    ,
+    , 
     var `text`: kotlin.String
-    ,
+    , 
     var `x`: kotlin.Double
-    ,
+    , 
     var `y`: kotlin.Double
-    ,
+    , 
     var `w`: kotlin.Double
-    ,
+    , 
     var `h`: kotlin.Double
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6404,27 +6404,27 @@ public object FfiConverterTypeOcrWord: FfiConverterRustBuffer<OcrWord> {
  */
 data class PsLinkedConsole (
     var `host`: kotlin.String
-    ,
+    , 
     var `nickname`: kotlin.String
-    ,
+    , 
     /**
      * 6 bytes
      */
     var `mac`: kotlin.ByteArray
-    ,
+    , 
     /**
      * 16 bytes each
      */
     var `registKey`: kotlin.ByteArray
-    ,
+    , 
     var `rpKey`: kotlin.ByteArray
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6469,18 +6469,18 @@ data class PsnAccount (
      * Remote Play's account ID: 8 bytes, base64 (12 characters)
      */
     var `accountId`: kotlin.String
-    ,
+    , 
     /**
      * its online name, if Sony said ("" if not)
      */
     var `onlineId`: kotlin.String
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6514,30 +6514,30 @@ public object FfiConverterTypePsnAccount: FfiConverterRustBuffer<PsnAccount> {
  */
 data class ReadArea (
     var `id`: kotlin.String
-    ,
+    , 
     var `name`: kotlin.String
-    ,
+    , 
     var `enabled`: kotlin.Boolean
-    ,
+    , 
     var `x`: kotlin.Double
-    ,
+    , 
     var `y`: kotlin.Double
-    ,
+    , 
     var `w`: kotlin.Double
-    ,
+    , 
     var `h`: kotlin.Double
-    ,
+    , 
     /**
      * only text centred in the picture counts (subtitles)
      */
     var `centeredOnly`: kotlin.Boolean
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6591,30 +6591,30 @@ data class RecentLine (
      * increases with every line (starts again when the engine does)
      */
     var `id`: kotlin.ULong
-    ,
+    , 
     var `area`: kotlin.String
-    ,
+    , 
     /**
      * the English, with 🎮 for the button icons
      */
     var `en`: kotlin.String
-    ,
+    , 
     /**
      * the translation, with 🎮 for the button icons
      */
     var `text`: kotlin.String
-    ,
+    , 
     /**
      * when the English appeared (Unix ms)
      */
     var `atMs`: kotlin.ULong
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6659,48 +6659,48 @@ data class StreamStats (
      * pictures per second as they arrived, as the decoder made them, as they went to the preview
      */
     var `fpsReceived`: kotlin.Double
-    ,
+    , 
     var `fpsDecoded`: kotlin.Double
-    ,
+    , 
     var `fpsShown`: kotlin.Double
-    ,
+    , 
     /**
      * the decoder's average time per picture (ms)
      */
     var `decodeMs`: kotlin.Double
-    ,
+    , 
     /**
      * pictures lost on the way and pictures the decoder couldn't read, since the start
      */
     var `lost`: kotlin.ULong
-    ,
+    , 
     var `bad`: kotlin.ULong
-    ,
+    , 
     /**
      * what arrived, in kbit/s
      */
     var `kbps`: kotlin.Double
-    ,
+    , 
     var `width`: kotlin.UInt
-    ,
+    , 
     var `height`: kotlin.UInt
-    ,
+    , 
     /**
      * "H.264" | "H.265"
      */
     var `codec`: kotlin.String
-    ,
+    , 
     /**
      * the decoder in use ("MediaCodec", "VideoToolbox" …)
      */
     var `decoder`: kotlin.String
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6763,43 +6763,43 @@ data class TranslatedLine (
      * the area it was read in ("subtitles", "help" …)
      */
     var `area`: kotlin.String
-    ,
+    , 
     /**
      * the English, with 🎮 for the game's button icons
      */
     var `en`: kotlin.String
-    ,
+    , 
     /**
      * the translation as plain text, with 🎮 for the button icons ("" = clear the area)
      */
     var `text`: kotlin.String
-    ,
+    , 
     /**
      * why it couldn't be translated (not shown over the game)
      */
     var `error`: kotlin.String?
-    ,
+    , 
     /**
      * from the translation memory
      */
     var `cached`: kotlin.Boolean
-    ,
+    , 
     /**
      * when the English appeared (Unix ms; 0 = unknown)
      */
     var `atMs`: kotlin.ULong
-    ,
+    , 
     /**
      * the whole event as the desktop's window gets it (segments with colours and icons, size, place)
      */
     var `json`: kotlin.String
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6847,25 +6847,25 @@ public object FfiConverterTypeTranslatedLine: FfiConverterRustBuffer<TranslatedL
  */
 data class TvInfo (
     var `id`: kotlin.String
-    ,
+    , 
     var `name`: kotlin.String
-    ,
+    , 
     /**
      * its page asked for the overlays in the last few seconds
      */
     var `online`: kotlin.Boolean
-    ,
+    , 
     /**
      * shows the translations (`set_tv_on`); off, it stays connected and shows nothing
      */
     var `on`: kotlin.Boolean
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6904,20 +6904,20 @@ public object FfiConverterTypeTvInfo: FfiConverterRustBuffer<TvInfo> {
  */
 data class UiLanguage (
     var `code`: kotlin.String
-    ,
+    , 
     /**
      * its own name ("العربية")
      */
     var `name`: kotlin.String
-    ,
+    , 
     var `rtl`: kotlin.Boolean
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -6953,17 +6953,17 @@ public object FfiConverterTypeUiLanguage: FfiConverterRustBuffer<UiLanguage> {
  */
 data class XboxCandidate (
     var `candidate`: kotlin.String
-    ,
+    , 
     var `mid`: kotlin.String
-    ,
+    , 
     var `mline`: kotlin.UShort
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -7002,30 +7002,30 @@ data class XboxConsoleInfo (
      * its server id
      */
     var `id`: kotlin.String
-    ,
+    , 
     var `name`: kotlin.String
-    ,
+    , 
     /**
      * "XboxSeriesX", "XboxSeriesS", "XboxOne" …
      */
     var `kind`: kotlin.String
-    ,
+    , 
     /**
      * "On", "ConnectedStandby", "Off", "Unknown"
      */
     var `power`: kotlin.String
-    ,
+    , 
     /**
      * asleep or off: woken before a stream
      */
     var `asleep`: kotlin.Boolean
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -7070,30 +7070,30 @@ data class XboxDeviceCode (
      * what `xbox_poll_code` asks with (not shown)
      */
     var `deviceCode`: kotlin.String
-    ,
+    , 
     /**
      * what the player types
      */
     var `userCode`: kotlin.String
-    ,
+    , 
     var `verificationUri`: kotlin.String
-    ,
+    , 
     /**
      * seconds between asks (`XboxPoll::SlowDown`: 5 more)
      */
     var `intervalS`: kotlin.UInt
-    ,
+    , 
     /**
      * seconds until the code expires
      */
     var `expiresInS`: kotlin.UInt
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -7136,25 +7136,25 @@ public object FfiConverterTypeXboxDeviceCode: FfiConverterRustBuffer<XboxDeviceC
  */
 data class XboxGamepad (
     var `buttons`: kotlin.UShort
-    ,
+    , 
     var `lx`: kotlin.Short
-    ,
+    , 
     var `ly`: kotlin.Short
-    ,
+    , 
     var `rx`: kotlin.Short
-    ,
+    , 
     var `ry`: kotlin.Short
-    ,
+    , 
     var `lt`: kotlin.UShort
-    ,
+    , 
     var `rt`: kotlin.UShort
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -7202,35 +7202,35 @@ public object FfiConverterTypeXboxGamepad: FfiConverterRustBuffer<XboxGamepad> {
  */
 data class XboxHomeCheck (
     var `action`: XboxHomeAction
-    ,
+    , 
     /**
      * paused now
      */
     var `paused`: kotlin.Boolean
-    ,
+    , 
     /**
      * the console's app in front at the last check that answered (for the log)
      */
     var `focus`: kotlin.String?
-    ,
+    , 
     /**
      * milliseconds until the next check
      */
     var `nextMs`: kotlin.UInt
-    ,
+    , 
     /**
      * this check, for the status line: the app in front, "none" when the console names none, or the
      * error asking for it (e.g. "HTTP 403 from xccs.xboxlive.com"); "presence: …" once asked
      * through Xbox Live presence (a console whose status names no app)
      */
     var `result`: kotlin.String
-
+    
 ){
+    
 
+    
 
-
-
-
+    
     companion object
 }
 
@@ -7270,27 +7270,27 @@ public object FfiConverterTypeXboxHomeCheck: FfiConverterRustBuffer<XboxHomeChec
 
 
 sealed class CoreException: kotlin.Exception() {
-
+    
     /**
      * something went wrong (the message says what)
      */
     class Failed(
-
+        
         val `reason`: kotlin.String
         ) : CoreException() {
         override val message
             get() = "reason=${ `reason` }"
     }
+    
 
-
-
+    
 
 
     companion object ErrorHandler : UniffiRustCallStatusErrorHandler<CoreException> {
         override fun lift(error_buf: RustBuffer.ByValue): CoreException = FfiConverterTypeCoreError.lift(error_buf)
     }
 
-
+    
 }
 
 /**
@@ -7298,7 +7298,7 @@ sealed class CoreException: kotlin.Exception() {
  */
 public object FfiConverterTypeCoreError : FfiConverterRustBuffer<CoreException> {
     override fun read(buf: ByteBuffer): CoreException {
-
+        
 
         return when(buf.getInt()) {
             1 -> CoreException.Failed(
@@ -7338,7 +7338,7 @@ public object FfiConverterTypeCoreError : FfiConverterRustBuffer<CoreException> 
  * Why a TV couldn't be connected.
  */
 sealed class PairException: kotlin.Exception() {
-
+    
     /**
      * not the code the TV shows
      */
@@ -7347,7 +7347,7 @@ sealed class PairException: kotlin.Exception() {
         override val message
             get() = ""
     }
-
+    
     /**
      * too many wrong codes: the TV shows a new one
      */
@@ -7356,7 +7356,7 @@ sealed class PairException: kotlin.Exception() {
         override val message
             get() = ""
     }
-
+    
     /**
      * no answer, or not the TV app
      */
@@ -7365,7 +7365,7 @@ sealed class PairException: kotlin.Exception() {
         override val message
             get() = ""
     }
-
+    
     /**
      * the TV page server isn't running (`start_tv_server`), or there's no home network
      */
@@ -7374,16 +7374,16 @@ sealed class PairException: kotlin.Exception() {
         override val message
             get() = ""
     }
+    
 
-
-
+    
 
 
     companion object ErrorHandler : UniffiRustCallStatusErrorHandler<PairException> {
         override fun lift(error_buf: RustBuffer.ByValue): PairException = FfiConverterTypePairError.lift(error_buf)
     }
 
-
+    
 }
 
 /**
@@ -7391,7 +7391,7 @@ sealed class PairException: kotlin.Exception() {
  */
 public object FfiConverterTypePairError : FfiConverterRustBuffer<PairException> {
     override fun read(buf: ByteBuffer): PairException {
-
+        
 
         return when(buf.getInt()) {
             1 -> PairException.WrongCode()
@@ -7453,7 +7453,7 @@ public object FfiConverterTypePairError : FfiConverterRustBuffer<PairException> 
  */
 
 enum class PsLinkFailureKind {
-
+    
     /**
      * the PS5 answered but refused the PIN (wrong, or an old one: it changes each time Link Device opens)
      */
@@ -7475,7 +7475,7 @@ enum class PsLinkFailureKind {
      */
     OTHER;
 
-
+    
 
 
     companion object
@@ -7509,7 +7509,7 @@ public object FfiConverterTypePsLinkFailureKind: FfiConverterRustBuffer<PsLinkFa
  * What went wrong with Microsoft or the console.
  */
 sealed class XboxException: kotlin.Exception() {
-
+    
     /**
      * Microsoft no longer takes the saved sign-in: forget it, sign in again
      */
@@ -7518,7 +7518,7 @@ sealed class XboxException: kotlin.Exception() {
         override val message
             get() = ""
     }
-
+    
     /**
      * Remote Play refused the sign-in (401/403): sign in again
      */
@@ -7527,7 +7527,7 @@ sealed class XboxException: kotlin.Exception() {
         override val message
             get() = ""
     }
-
+    
     /**
      * the chosen console isn't on the account's list any more: choose it again
      */
@@ -7536,7 +7536,7 @@ sealed class XboxException: kotlin.Exception() {
         override val message
             get() = ""
     }
-
+    
     /**
      * the console didn't get ready to stream in time (off, not asleep)
      */
@@ -7545,20 +7545,20 @@ sealed class XboxException: kotlin.Exception() {
         override val message
             get() = ""
     }
-
+    
     /**
      * the console refused the stream: what it comes down to, and its own text
      */
     class Refused(
-
-        val `kind`: XboxRefusal,
-
+        
+        val `kind`: XboxRefusal, 
+        
         val `detail`: kotlin.String?
         ) : XboxException() {
         override val message
             get() = "kind=${ `kind` }, detail=${ `detail` }"
     }
-
+    
     /**
      * stopped by the app (`XboxSession::stop`)
      */
@@ -7567,27 +7567,27 @@ sealed class XboxException: kotlin.Exception() {
         override val message
             get() = ""
     }
-
+    
     /**
      * anything else (the network, an unexpected answer): what went wrong, in English
      */
     class Failed(
-
+        
         val `reason`: kotlin.String
         ) : XboxException() {
         override val message
             get() = "reason=${ `reason` }"
     }
+    
 
-
-
+    
 
 
     companion object ErrorHandler : UniffiRustCallStatusErrorHandler<XboxException> {
         override fun lift(error_buf: RustBuffer.ByValue): XboxException = FfiConverterTypeXboxError.lift(error_buf)
     }
 
-
+    
 }
 
 /**
@@ -7595,7 +7595,7 @@ sealed class XboxException: kotlin.Exception() {
  */
 public object FfiConverterTypeXboxError : FfiConverterRustBuffer<XboxException> {
     override fun read(buf: ByteBuffer): XboxException {
-
+        
 
         return when(buf.getInt()) {
             1 -> XboxException.SignedOut()
@@ -7695,7 +7695,7 @@ public object FfiConverterTypeXboxError : FfiConverterRustBuffer<XboxException> 
  */
 
 enum class XboxHomeAction {
-
+    
     /**
      * nothing changes
      */
@@ -7709,7 +7709,7 @@ enum class XboxHomeAction {
      */
     RESUME;
 
-
+    
 
 
     companion object
@@ -7741,48 +7741,48 @@ public object FfiConverterTypeXboxHomeAction: FfiConverterRustBuffer<XboxHomeAct
  * What one ask for the code's sign-in said.
  */
 sealed class XboxPoll {
-
+    
     /**
      * not typed yet: ask again after the interval
      */
     object Pending : XboxPoll()
-
-
+    
+    
     /**
      * ask less often (5 s more)
      */
     object SlowDown : XboxPoll()
-
-
+    
+    
     /**
      * signed in: Microsoft's refresh token, for the app to keep (and give `XboxAccount`)
      */
     data class Done(
         val `refreshToken`: kotlin.String) : XboxPoll()
-
+        
     {
-
+        
 
         companion object
     }
-
+    
     /**
      * expired, declined or refused: Microsoft's reason ("expired_token", "access_denied" …)
      */
     data class Failed(
         val `reason`: kotlin.String) : XboxPoll()
-
+        
     {
-
+        
 
         companion object
     }
+    
 
+    
 
-
-
-
-
+    
+    
 
 
     companion object
@@ -7868,7 +7868,7 @@ public object FfiConverterTypeXboxPoll : FfiConverterRustBuffer<XboxPoll>{
  */
 
 enum class XboxRefusal {
-
+    
     /**
      * no reason the app knows: "The Xbox refused the stream." with the console's text
      */
@@ -7886,7 +7886,7 @@ enum class XboxRefusal {
      */
     STREAMING_STOPPED;
 
-
+    
 
 
     companion object
@@ -8441,12 +8441,12 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_core_version(
-
+    
         _status)
 }
     )
     }
-
+    
 
         /**
          * The languages the game can be translated into.
@@ -8454,25 +8454,25 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterSequenceTypeLanguage.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_languages(
-
+    
         _status)
 }
     )
     }
-
+    
 
         /**
          * The app's on-device translator, for the "local" translation service (once, at start).
          */ fun `setDeviceTranslator`(`translator`: DeviceTranslator)
-        =
+        = 
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_set_device_translator(
-
-
+    
+        
         FfiConverterTypeDeviceTranslator.lower(`translator`),_status)
 }
-
-
+    
+    
 
         /**
          * A console kept as `ps_console_json` writes it; none if it's damaged.
@@ -8480,13 +8480,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterOptionalTypePsLinkedConsole.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_ps_console_from_json(
-
-
+    
+        
         FfiConverterString.lower(`json`),_status)
 }
     )
     }
-
+    
 
         /**
          * The console as the apps keep it (the desktop's ps5.json and Android's settings: base64 keys).
@@ -8494,13 +8494,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_ps_console_json(
-
-
+    
+        
         FfiConverterTypePsLinkedConsole.lower(`console`),_status)
 }
     )
     }
-
+    
 
         /**
          * The number a PS5 wakes up for (chiaki's wake-up call): its registration key, which is hex text.
@@ -8508,13 +8508,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterOptionalULong.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_ps_credential(
-
-
+    
+        
         FfiConverterByteArray.lower(`registKey`),_status)
 }
     )
     }
-
+    
 
         /**
          * Why linking failed, from chiaki's log lines of it (its only event for a failure is "failed").
@@ -8522,13 +8522,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterTypePsLinkFailureKind.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_ps_link_failure(
-
-
+    
+        
         FfiConverterSequenceString.lower(`log`),_status)
 }
     )
     }
-
+    
 
         /**
          * The 8-digit PIN the PS5 shows to link, as typed ("1234 5678", "1234-5678", any script's digits);
@@ -8537,13 +8537,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterOptionalUInt.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_ps_pin_of(
-
-
+    
+        
         FfiConverterString.lower(`typed`),_status)
 }
     )
     }
-
+    
 
         /**
          * Is this a PSN account ID (8 bytes in base64), typed or pasted?
@@ -8551,13 +8551,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterBoolean.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_ps_valid_account_id(
-
-
+    
+        
         FfiConverterString.lower(`id`),_status)
 }
     )
     }
-
+    
 
         /**
          * The account for the code Sony's page sent back (two requests to Sony; the token is dropped).
@@ -8566,13 +8566,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterTypePsnAccount.lift(
     uniffiRustCallWithError(CoreException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_psn_account(
-
-
+    
+        
         FfiConverterString.lower(`code`),_status)
 }
     )
     }
-
+    
 
         /**
          * An account's number (decimal, as Sony's account pages show it) as the account ID (base64).
@@ -8580,13 +8580,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterOptionalString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_psn_account_id_of(
-
-
+    
+        
         FfiConverterString.lower(`userId`),_status)
 }
     )
     }
-
+    
 
         /**
          * The sign-in code in the address Sony's page (or a browser) ended on, if there is one.
@@ -8594,13 +8594,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterOptionalString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_psn_code_in(
-
-
+    
+        
         FfiConverterString.lower(`address`),_status)
 }
     )
     }
-
+    
 
         /**
          * Is this the address Sony's page sends back to? (Never load it: take the code from it.)
@@ -8608,13 +8608,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterBoolean.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_psn_is_redirect(
-
-
+    
+        
         FfiConverterString.lower(`address`),_status)
 }
     )
     }
-
+    
 
         /**
          * Sony's sign-in page for Remote Play, to open in the app's web view (or a browser).
@@ -8622,12 +8622,12 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_psn_login_url(
-
+    
         _status)
 }
     )
     }
-
+    
 
         /**
          * Why Sony's page sent back no code (its error_description or error; "no code").
@@ -8635,13 +8635,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_psn_refusal_in(
-
-
+    
+        
         FfiConverterString.lower(`address`),_status)
 }
     )
     }
-
+    
 
         /**
          * The line over the preview, the same in every app and language
@@ -8650,13 +8650,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_stream_stats_line(
-
-
+    
+        
         FfiConverterTypeStreamStats.lower(`stats`),_status)
 }
     )
     }
-
+    
 
         /**
          * The settings menus, described for one app ("android", "ios", "desktop"): JSON, see the core's
@@ -8665,13 +8665,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_settings_schema(
-
-
+    
+        
         FfiConverterString.lower(`platform`),_status)
 }
     )
     }
-
+    
 
         /**
          * A bundled font file's bytes (one of `ui_font_files`), None for any other name.
@@ -8679,13 +8679,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterOptionalByteArray.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_ui_font(
-
-
+    
+        
         FfiConverterString.lower(`file`),_status)
 }
     )
     }
-
+    
 
         /**
          * The fonts bundled with the core, by file name ("Tajawal-Regular.ttf" …): what the app draws its
@@ -8694,12 +8694,12 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterSequenceString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_ui_font_files(
-
+    
         _status)
 }
     )
     }
-
+    
 
         /**
          * The interface languages, English first (the desktop's list).
@@ -8707,12 +8707,12 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterSequenceTypeUiLanguage.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_ui_languages(
-
+    
         _status)
 }
     )
     }
-
+    
 
         /**
          * The interface's phrases in a language, as a JSON object keyed by the English phrase:
@@ -8723,14 +8723,14 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_ui_phrases(
-
-
+    
+        
         FfiConverterString.lower(`lang`),
         FfiConverterString.lower(`platform`),_status)
 }
     )
     }
-
+    
 
         /**
          * The control channel: allowed in (sent after the HandshakeAck).
@@ -8738,12 +8738,12 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_authorization_request(
-
+    
         _status)
 }
     )
     }
-
+    
 
         /**
          * The input channel, when it opens: who this client is (no touch screen). `seq` counts the input
@@ -8752,14 +8752,14 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterByteArray.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_client_metadata(
-
-
+    
+        
         FfiConverterUInt.lower(`seq`),
         FfiConverterDouble.lower(`ms`),_status)
 }
     )
     }
-
+    
 
         /**
          * The control channel: controller `index` removed or added (the web player removes 0, then adds it
@@ -8768,14 +8768,14 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_gamepad_changed(
-
-
+    
+        
         FfiConverterUByte.lower(`index`),
         FfiConverterBoolean.lower(`added`),_status)
 }
     )
     }
-
+    
 
         /**
          * The input channel: controller `index`'s state.
@@ -8783,8 +8783,8 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterByteArray.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_gamepad_packet(
-
-
+    
+        
         FfiConverterUInt.lower(`seq`),
         FfiConverterDouble.lower(`ms`),
         FfiConverterUByte.lower(`index`),
@@ -8792,7 +8792,7 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
 }
     )
     }
-
+    
 
         /**
          * The six messages for the message channel after the console's HandshakeAck, numbered from
@@ -8801,14 +8801,14 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterSequenceString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_greetings(
-
-
+    
+        
         FfiConverterString.lower(`installId`),
         FfiConverterUInt.lower(`firstCv`),_status)
 }
     )
     }
-
+    
 
         /**
          * The message channel's greeting when it opens (`cv`: the message's number, from 1).
@@ -8816,13 +8816,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_handshake(
-
-
+    
+        
         FfiConverterUInt.lower(`cv`),_status)
 }
     )
     }
-
+    
 
         /**
          * Is this message (on the message channel) the console's HandshakeAck?
@@ -8830,13 +8830,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterBoolean.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_is_handshake_ack(
-
-
+    
+        
         FfiConverterString.lower(`text`),_status)
 }
     )
     }
-
+    
 
         /**
          * The control channel: a whole picture, please.
@@ -8844,12 +8844,12 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_keyframe_request(
-
+    
         _status)
 }
     )
     }
-
+    
 
         /**
          * The input channel's sign of life (every 10 s): one frame's made-up timings. `epoch_ms`: the Unix
@@ -8858,15 +8858,15 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterByteArray.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_metadata(
-
-
+    
+        
         FfiConverterUInt.lower(`seq`),
         FfiConverterDouble.lower(`ms`),
         FfiConverterUInt.lower(`epochMs`),_status)
 }
     )
     }
-
+    
 
         /**
          * Has the player signed in with the code yet? One ask: the app waits `interval_s` between asks,
@@ -8876,13 +8876,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterTypeXboxPoll.lift(
     uniffiRustCallWithError(XboxException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_poll_code(
-
-
+    
+        
         FfiConverterString.lower(`deviceCode`),_status)
 }
     )
     }
-
+    
 
         /**
          * What a console's error text (a session's "Failed" state) comes down to.
@@ -8890,13 +8890,13 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterTypeXboxRefusal.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_refusal(
-
-
+    
+        
         FfiConverterOptionalString.lower(`detail`),_status)
 }
     )
     }
-
+    
 
         /**
          * A new code for the player to type.
@@ -8905,12 +8905,12 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterTypeXboxDeviceCode.lift(
     uniffiRustCallWithError(XboxException) { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_request_code(
-
+    
         _status)
 }
     )
     }
-
+    
 
         /**
          * The offer as the console takes it: its sound asked for in stereo, as the web player does (set
@@ -8919,9 +8919,12 @@ public object FfiConverterSequenceTypeXboxConsoleInfo: FfiConverterRustBuffer<Li
             return FfiConverterString.lift(
     uniffiRustCall() { _status ->
     UniffiLib.uniffi_vi_translator_ffi_fn_func_xbox_stereo(
-
-
+    
+        
         FfiConverterString.lower(`sdp`),_status)
 }
     )
     }
+    
+
+
