@@ -21,61 +21,74 @@ class ActivationActivity : Activity() {
         val green = 0xFFAAFF00.toInt()
         val prefs = getSharedPreferences("level_up_license", MODE_PRIVATE)
 
+        actionBar?.hide()
+        window.statusBarColor = Color.BLACK
+        window.navigationBarColor = Color.BLACK
+        fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
+        fun rounded(fill: Int, stroke: Int, radius: Int) = android.graphics.drawable.GradientDrawable().apply {
+            setColor(fill)
+            cornerRadius = dp(radius).toFloat()
+            setStroke(dp(1), stroke)
+        }
+        val scroll = ScrollView(this).apply { setBackgroundColor(Color.BLACK); isFillViewport = true }
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(40, 40, 40, 40)
-            setBackgroundColor(Color.BLACK)
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(12), dp(8), dp(12), dp(12))
+            isFocusableInTouchMode = true
         }
-
-        val logo = ImageView(this).apply {
-            setImageResource(R.drawable.level_up_splash)
+        scroll.addView(layout)
+        fun artwork(res: Int) = ImageView(this).apply {
+            setImageResource(res)
+            adjustViewBounds = true
             scaleType = ImageView.ScaleType.FIT_CENTER
         }
-        layout.addView(logo, LinearLayout.LayoutParams(-1, (180 * resources.displayMetrics.density).toInt()))
-
-        val title = TextView(this).apply {
-            text = "LEVEL UP TRANSLATOR"
-            textSize = 24f
-            setTextColor(green)
-            gravity = Gravity.CENTER
+        layout.addView(artwork(R.drawable.activation_hero), LinearLayout.LayoutParams(-1, -2))
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(16), dp(18), dp(16), dp(12))
+            background = rounded(0xFF101910.toInt(), green, 24)
         }
-        layout.addView(title)
-
-        val subtitle = TextView(this).apply {
-            text = "تفعيل مدى الحياة"
-            textSize = 20f
-            setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER
-            setPadding(0, 20, 0, 20)
+        layout.addView(panel, LinearLayout.LayoutParams(-1, -2))
+        fun label(value: String, size: Float, color: Int) = TextView(this).apply {
+            text = value; textSize = size; setTextColor(color); gravity = Gravity.CENTER
         }
-        layout.addView(subtitle)
-
+        panel.addView(label("♛  تفعيل مدى الحياة", 25f, Color.WHITE).apply {
+            setTypeface(null, android.graphics.Typeface.BOLD)
+        })
+        panel.addView(label("أدخل مفتاح التفعيل الخاص بك", 15f, 0xFFCFD8CC.toInt()).apply {
+            setPadding(0, dp(8), 0, dp(16))
+        })
         val key = EditText(this).apply {
             hint = "LEVELUP-XXXX-XXXX"
             setTextColor(Color.WHITE)
-            setHintTextColor(Color.GRAY)
+            setHintTextColor(0xFF9AA89A.toInt())
             setSingleLine(true)
             gravity = Gravity.CENTER
+            textDirection = android.view.View.TEXT_DIRECTION_LTR
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            background = rounded(0xFF0A110D.toInt(), green, 14)
+            setPadding(dp(10), 0, dp(10), 0)
             setText(prefs.getString("key", ""))
         }
-        layout.addView(key, LinearLayout.LayoutParams(-1, -2))
-
+        panel.addView(key, LinearLayout.LayoutParams(-1, dp(54)))
         val button = Button(this).apply {
-            text = "تفعيل التطبيق"
-            setBackgroundColor(green)
+            text = "تفعيل التطبيق  🔒"
+            textSize = 19f
             setTextColor(Color.BLACK)
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            backgroundTintList = null
+            background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(green, 0xFF59D900.toInt())).apply {
+                cornerRadius = dp(28).toFloat()
+            }
         }
-        layout.addView(button, LinearLayout.LayoutParams(-1, -2))
-
-        val status = TextView(this).apply {
-            setTextColor(Color.WHITE)
-            gravity = Gravity.CENTER
-            setPadding(0, 20, 0, 0)
-        }
-        layout.addView(status)
-
-        setContentView(layout)
+        panel.addView(button, LinearLayout.LayoutParams(-1, dp(54)).apply { topMargin = dp(12) })
+        val status = label("", 14f, Color.WHITE).apply { setPadding(0, dp(8), 0, 0) }
+        panel.addView(status)
+        layout.addView(artwork(R.drawable.activation_footer), LinearLayout.LayoutParams(-1, -2))
+        setContentView(scroll)
+        layout.requestFocus()
 
         button.setOnClickListener {
             val license = key.text.toString().trim()
