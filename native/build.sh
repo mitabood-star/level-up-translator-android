@@ -26,6 +26,11 @@ git -C ../third-party/chiaki-ng submodule update --init --depth 1 \
   third-party/nanopb third-party/jerasure third-party/gf-complete third-party/curl
 [ -f ../third-party/libuvc/src/stream.c ] && [ -f ../third-party/libusb/libusb/core.c ] || git -C .. submodule update --init third-party/libusb third-party/libuvc
 
+# Generate libusb version header before CMake compilation.
+LIBUSB_DIR="$NATIVE/../third-party/libusb"
+sh "$LIBUSB_DIR/build-aux/gen-describe.sh" \
+  "$LIBUSB_DIR" "$LIBUSB_DIR/libusb/version_describe.h"
+
 for ABI in $ABIS; do
   echo "== chiaki-ng and the USB video driver for $ABI"
   cmake -S "$NATIVE" -B "build/$ABI" -G Ninja \
