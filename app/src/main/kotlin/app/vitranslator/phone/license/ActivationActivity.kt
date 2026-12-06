@@ -138,6 +138,7 @@ class ActivationActivity : Activity() {
                             prefs.edit()
                                 .putString("key", license)
                                 .putBoolean("activated", true)
+                                .putLong("last_verified", System.currentTimeMillis())
                                 .apply()
 
                             startActivity(Intent(this, MainActivity::class.java))

@@ -392,8 +392,105 @@ class MainActivity : Activity(), Live.Watcher, CoreListener, Host {
         if (loaded) (panel as? PlayPanel)?.turned(newConfig.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE)
     }
 
+
+    private var licenseChecking = false
+
+    private val licenseTick = object : Runnable {
+        override fun run() {
+            verifyLicense()
+            main.postDelayed(this, 300000L)
+        }
+    }
+
+    private fun verifyLicense() {
+        if (licenseChecking || isFinishing || isDestroyed) return
+        val prefs = getSharedPreferences("level_up_license", MODE_PRIVATE)
+        val key = prefs.getString("key", "") ?: ""
+        if (!prefs.getBoolean("activated", false)) return
+        licenseChecking = true
+
+        Thread {
+            var result = 0
+            try {
+                val device = android.provider.Settings.Secure.getString(
+                    contentResolver,
+                    android.provider.Settings.Secure.ANDROID_ID
+                ) ?: error("Device unavailable")
+
+                val c = java.net.URL(
+                    "https://level-up-activation.mitabood-726.workers.dev/verify"
+                ).openConnection() as javax.net.ssl.HttpsURLConnection
+
+                try {
+                    c.requestMethod = "POST"
+                    c.connectTimeout = 10000
+                    c.readTimeout = 10000
+                    c.doOutput = true
+                    c.setRequestProperty("Content-Type", "application/json")
+
+                    val body = org.json.JSONObject()
+                        .put("key", key)
+                        .put("device_id", device)
+
+                    c.outputStream.use {
+                        it.write(body.toString().toByteArray(Charsets.UTF_8))
+                    }
+
+                    val http = c.responseCode
+                    if (http in 200..299 || http == 401 || http == 403) {
+                        val stream = if (http in 200..299)
+                            c.inputStream else c.errorStream
+
+                        val json = org.json.JSONObject(
+                            stream?.bufferedReader()?.use { it.readText() } ?: "{}"
+                        )
+
+                        if (json.optBoolean("success") &&
+                            json.optBoolean("lifetime") &&
+                            json.optString("status") == "active") {
+                            result = 1
+                        } else if (json.has("success") &&
+                            !json.optBoolean("success")) {
+                            result = -1
+                        }
+                    }
+                } finally {
+                    c.disconnect()
+                }
+            } catch (_: Exception) {
+            }
+
+            runOnUiThread {
+                licenseChecking = false
+                if (isFinishing || isDestroyed) return@runOnUiThread
+
+                val now = System.currentTimeMillis()
+                val last = prefs.getLong("last_verified", 0L)
+
+                if (result == 1) {
+                    prefs.edit().putLong("last_verified", now).apply()
+                } else if (result == -1 ||
+                    now - last !in 0L..86400000L) {
+                    prefs.edit()
+                        .putBoolean("activated", false)
+                        .remove("last_verified")
+                        .apply()
+
+                    stopService(Intent(this, TranslateService::class.java))
+                    startActivity(Intent(this,
+                        app.vitranslator.phone.license.ActivationActivity::class.java))
+                    finish()
+                }
+            }
+        }.start()
+    }
+
     override fun onResume() {
         super.onResume()
+        if (isFinishing) return
+        main.removeCallbacks(licenseTick)
+        main.post(licenseTick)
+
         Live.watch(this)
         App.core.setListener(this)
         main.post(tick)
@@ -406,6 +503,8 @@ class MainActivity : Activity(), Live.Watcher, CoreListener, Host {
     }
 
     override fun onPause() {
+        main.removeCallbacks(licenseTick)
+
         Live.unwatch(this)
         App.core.setListener(null)
         main.removeCallbacks(tick)
