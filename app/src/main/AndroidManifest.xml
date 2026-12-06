@@ -94,5 +94,6 @@
         <receiver
             android:name=".UpdateReceiver"
             android:exported="false" />
+        <activity android:name=".license.ActivationActivity" android:exported="false" />
     </application>
 </manifest>

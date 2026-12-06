@@ -60,6 +60,11 @@ class MainActivity : Activity(), Live.Watcher, CoreListener, Host {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (!getSharedPreferences("level_up_license", MODE_PRIVATE).getBoolean("activated", false)) {
+            startActivity(Intent(this, app.vitranslator.phone.license.ActivationActivity::class.java))
+            finish()
+            return
+        }
         val prefs = Prefs(this)
         screen = (savedInstanceState?.getString("screen") ?: prefs.lastScreen).takeIf { it in SCREENS } ?: "home"
         T.load(this, prefs.uiLanguage.ifEmpty { "en" })
