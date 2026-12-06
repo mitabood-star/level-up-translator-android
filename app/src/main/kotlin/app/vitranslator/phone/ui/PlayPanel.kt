@@ -118,7 +118,7 @@ class PlayPanel(h: Host) : Panel(h) {
             contentDescription = T("Game profile")
             setOnClickListener { h.go("profile") }
         }
-        add(k.row(logo, k.grow(k.text("VI Translator", k.base + 4f, k.text, k.heavy)), profileChip, gap = 12).apply {
+        add(k.row(logo, k.grow(k.text("LEVEL UP Translator", k.base + 4f, k.text, k.heavy)), profileChip, gap = 12).apply {
             setPadding(0, k.dp(10), 0, k.dp(2))
         })
 

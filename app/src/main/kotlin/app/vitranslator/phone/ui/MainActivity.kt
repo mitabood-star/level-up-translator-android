@@ -65,7 +65,33 @@ class MainActivity : Activity(), Live.Watcher, CoreListener, Host {
         T.load(this, prefs.uiLanguage.ifEmpty { "en" })
         k = Kit(this, prefs.dark)
         window.decorView.setBackgroundColor(k.bg)
-        setContentView(FrameLayout(this).apply { setBackgroundColor(k.bg) })
+        setContentView(FrameLayout(this).apply {
+            setBackgroundColor(Color.BLACK)
+            addView(ImageView(this@MainActivity).apply {
+                setImageResource(R.drawable.level_up_splash)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                contentDescription = "LEVEL UP Translator"
+            }, FrameLayout.LayoutParams(-1, -1))
+
+            addView(android.widget.ProgressBar(
+                this@MainActivity,
+                null,
+                android.R.attr.progressBarStyleHorizontal
+            ).apply {
+                isIndeterminate = true
+                indeterminateTintList =
+                    android.content.res.ColorStateList.valueOf(
+                        0xFFAAFF00.toInt()
+                    )
+            }, FrameLayout.LayoutParams(
+                -1,
+                (8 * resources.displayMetrics.density).toInt(),
+                android.view.Gravity.BOTTOM
+            ).apply {
+                val margin = (32 * resources.displayMetrics.density).toInt()
+                setMargins(margin, 0, margin, margin)
+            })
+        })
         // the settings come from the core (its files): a moment off the main thread, then the screen
         io {
             val json = try {
