@@ -22,6 +22,7 @@ import android.os.HandlerThread
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.os.SystemClock
 import android.util.Log
 import app.vitranslator.phone.App
 import app.vitranslator.phone.Lang
@@ -56,6 +57,11 @@ class TranslateService : Service(), PsStream.Listener, XboxStream.Listener {
     private var wifi: WifiManager.WifiLock? = null
     private var wifiLowLatency: WifiManager.WifiLock? = null
     private var stream: PsStream? = null
+    /** the PS5's stream connected again when it drops by itself (the iPhone app's rules) */
+    private val reconnect = Reconnect()
+    private val reconnectPs = Runnable {
+        if (source == Source.PS5 && stream == null) startPs()
+    }
     private var xbox: XboxStream? = null
     /** the Xbox's stream paused while the console shows Home (so games keep HDR and Atmos on the TV) */
     private var homeWatch: XboxHomeWatch? = null
@@ -172,7 +178,7 @@ class TranslateService : Service(), PsStream.Listener, XboxStream.Listener {
             main.post {
                 if (source == null) return@post
                 when (s) {
-                    Source.PS5 -> startPs(prefs)
+                    Source.PS5 -> startPs()
                     Source.CARD -> startCard(prefs)
                     // (Microsoft's web player gives the frames itself, XboxActivity; else the app's own stream)
                     Source.XBOX -> if (prefs.xboxWebPlayer) Live.set(Live.State.READING, null) else startXbox(prefs)
@@ -181,7 +187,7 @@ class TranslateService : Service(), PsStream.Listener, XboxStream.Listener {
         }.start()
     }
 
-    private fun startPs(prefs: Prefs) {
+    private fun startPs() {
         val console = Ps5.saved(this)
         val reader = App.reader
         if (!Chiaki.available || console == null || reader == null) {
@@ -190,10 +196,11 @@ class TranslateService : Service(), PsStream.Listener, XboxStream.Listener {
             return
         }
         val res = if (streamOptions.psResolution == 720) VideoResolutionPreset.RES_720P else VideoResolutionPreset.RES_1080P
-        stream = PsStream(console, reader, this, File(cacheDir, "chiaki.log").path).also {
-            it.start(res, streamOptions)
-            App.streamStats = it.stats
-        }
+        val st = PsStream(console, reader, this, File(cacheDir, "chiaki.log").path)
+        stream = st
+        st.start(res, streamOptions)
+        // (a stream that failed at once has already been handled: it may be gone)
+        if (stream === st) App.streamStats = st.stats
     }
 
     private fun startCard(prefs: Prefs) {
@@ -308,12 +315,31 @@ class TranslateService : Service(), PsStream.Listener, XboxStream.Listener {
 
     override fun onState(state: PsStream.State, detail: String?) {
         main.post {
+            val st = stream ?: return@post
             when (state) {
                 PsStream.State.CONNECTING -> Live.set(Live.State.CONNECTING, null)
-                PsStream.State.STREAMING -> Live.set(Live.State.READING, null)
+                PsStream.State.STREAMING -> {
+                    reconnect.streaming(SystemClock.elapsedRealtime())
+                    Live.set(Live.State.READING, null)
+                }
                 PsStream.State.ENDED, PsStream.State.FAILED -> {
-                    Live.set(if (state == PsStream.State.FAILED) Live.State.FAILED else Live.State.ENDED, detail)
-                    stopSelf()
+                    // (the network lost the PS5 for a moment, or the picture stopped coming: connected
+                    // again in a moment; reconnecting, the PS5 may still hold the session it lost, so
+                    // "in use" is tried again too)
+                    val dropped = st.lostConnection || (reconnect.used > 0 && st.stillInUse)
+                    val wasStreaming = Live.state == Live.State.READING
+                    if (source == Source.PS5 && reconnect.shouldRetry(dropped, wasStreaming, SystemClock.elapsedRealtime())) {
+                        Log.w(TAG, "the PS5's stream dropped ($detail): connecting again (${reconnect.used})")
+                        stream = null
+                        App.streamStats = null
+                        st.stop()
+                        Live.set(Live.State.CONNECTING, null)
+                        main.removeCallbacks(reconnectPs)
+                        main.postDelayed(reconnectPs, Reconnect.DELAY_MS)
+                    } else {
+                        Live.set(if (state == PsStream.State.FAILED) Live.State.FAILED else Live.State.ENDED, detail)
+                        stopSelf()
+                    }
                 }
             }
         }
@@ -390,6 +416,8 @@ class TranslateService : Service(), PsStream.Listener, XboxStream.Listener {
 
     override fun onDestroy() {
         instance = null
+        main.removeCallbacks(reconnectPs)
+        reconnect.reset()
         stopProjection()
         stream?.stop()
         stream = null

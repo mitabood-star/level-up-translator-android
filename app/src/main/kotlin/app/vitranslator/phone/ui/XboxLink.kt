@@ -164,51 +164,30 @@ class XboxLink(private val h: Host, private val redraw: () -> Unit) {
         h.act.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("code", s))
     }
 
-    private var requesting = false
-
     private fun getCode() {
-        if (requesting || code != null) return
-        requesting = true
         codeError = null
         cancelled = false
-
         h.io {
             try {
                 val dc = XboxAuth.requestCode()
-
                 h.ui {
-                    requesting = false
-
-                    if (!cancelled) {
-                        code = dc
+                    code = dc
+                    redraw()
+                }
+                // (a newer code, or leaving Setup, ends this wait)
+                val r = XboxAuth.waitForSignIn(h.act, dc) { cancelled || code !== dc }
+                h.ui {
+                    if (code === dc) {
+                        code = null
+                        if (r is XboxAuth.SignIn.Failed) codeError = signInError(r.reason)
                         redraw()
-
-                        h.io {
-                            val r = XboxAuth.waitForSignIn(h.act, dc) {
-                                cancelled || code !== dc
-                            }
-
-                            h.ui {
-                                if (code === dc) {
-                                    code = null
-                                    if (r is XboxAuth.SignIn.Failed)
-                                        codeError = signInError(r.reason)
-                                    redraw()
-                                    if (r == XboxAuth.SignIn.Done)
-                                        listConsoles()
-                                }
-                            }
-                        }
+                        if (r == XboxAuth.SignIn.Done) listConsoles()
                     }
                 }
             } catch (e: Exception) {
                 h.ui {
-                    requesting = false
-                    if (!cancelled) {
-                        codeError = T("Couldn't reach Microsoft: {error}",
-                            "error" to (e.message ?: e.toString()))
-                        redraw()
-                    }
+                    codeError = T("Couldn't reach Microsoft: {error}", "error" to (e.message ?: e.toString()))
+                    redraw()
                 }
             }
         }

@@ -439,7 +439,7 @@ data class DiscoveryHost(
 		READY,
 		STANDBY
 	}
-
+	
 	val isPS5 get() = deviceDiscoveryProtocolVersion == "00030010"
 }
 
