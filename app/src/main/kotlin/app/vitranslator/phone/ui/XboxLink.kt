@@ -45,7 +45,7 @@ class XboxLink(private val h: Host, private val redraw: () -> Unit) {
         val prefs = Prefs(h.act)
         // which client: the app's own (the default) or Microsoft's web player (the old way)
         into.addView(k.label(T("Xbox player")).apply { setPadding(0, k.dp(14), 0, k.dp(2)) })
-        into.addView(clientChoice(false, T("VI Translator's player (recommended)"),
+        into.addView(clientChoice(false, T("LEVEL UP Translator's player (recommended)"),
             T("Sign in with a code and choose the console once. The phone's screen can be off."), !prefs.xboxWebPlayer))
         into.addView(clientChoice(true, T("Microsoft's web player"),
             T("xbox.com's own player in the app: sign in and choose the console there. The phone's screen stays on."), prefs.xboxWebPlayer))
@@ -164,30 +164,51 @@ class XboxLink(private val h: Host, private val redraw: () -> Unit) {
         h.act.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("code", s))
     }
 
+    private var requesting = false
+
     private fun getCode() {
+        if (requesting || code != null) return
+        requesting = true
         codeError = null
         cancelled = false
+
         h.io {
             try {
                 val dc = XboxAuth.requestCode()
+
                 h.ui {
-                    code = dc
-                    redraw()
-                }
-                // (a newer code, or leaving Setup, ends this wait)
-                val r = XboxAuth.waitForSignIn(h.act, dc) { cancelled || code !== dc }
-                h.ui {
-                    if (code === dc) {
-                        code = null
-                        if (r is XboxAuth.SignIn.Failed) codeError = signInError(r.reason)
+                    requesting = false
+
+                    if (!cancelled) {
+                        code = dc
                         redraw()
-                        if (r == XboxAuth.SignIn.Done) listConsoles()
+
+                        h.io {
+                            val r = XboxAuth.waitForSignIn(h.act, dc) {
+                                cancelled || code !== dc
+                            }
+
+                            h.ui {
+                                if (code === dc) {
+                                    code = null
+                                    if (r is XboxAuth.SignIn.Failed)
+                                        codeError = signInError(r.reason)
+                                    redraw()
+                                    if (r == XboxAuth.SignIn.Done)
+                                        listConsoles()
+                                }
+                            }
+                        }
                     }
                 }
             } catch (e: Exception) {
                 h.ui {
-                    codeError = T("Couldn't reach Microsoft: {error}", "error" to (e.message ?: e.toString()))
-                    redraw()
+                    requesting = false
+                    if (!cancelled) {
+                        codeError = T("Couldn't reach Microsoft: {error}",
+                            "error" to (e.message ?: e.toString()))
+                        redraw()
+                    }
                 }
             }
         }
