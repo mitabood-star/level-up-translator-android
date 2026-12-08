@@ -138,6 +138,7 @@ jobs:
           cp "$AAB" "out/vi-translator-android-$VERSION.aab"
           cp "$APK" "out/vi-translator-android-$VERSION.apk"
           cp "$APK" "out/vi-translator-android-latest.apk"
+          cp "$APK" "out/LEVEL-UP-Translator-Mobile.apk"
           rm -f "$ANDROID_KEYSTORE"
           ls -l out
 
@@ -164,4 +165,4 @@ jobs:
           V: ${{ needs.check.outputs.version }}
         run: |
           gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" \
-            --title "VI Translator for Android $V" --generate-notes --verify-tag
+            --title "LEVEL UP Translator Mobile $V" --generate-notes --verify-tag --draft
