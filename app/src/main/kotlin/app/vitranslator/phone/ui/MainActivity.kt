@@ -86,7 +86,7 @@ class MainActivity : Activity(), Live.Watcher, CoreListener, Host {
                 isIndeterminate = true
                 indeterminateTintList =
                     android.content.res.ColorStateList.valueOf(
-                        0xFFAAFF00.toInt()
+                        0xFFB52CFF.toInt()
                     )
             }, FrameLayout.LayoutParams(
                 -1,
@@ -189,6 +189,16 @@ class MainActivity : Activity(), Live.Watcher, CoreListener, Host {
         val root = FrameLayout(this).apply {
             setBackgroundColor(k.bg)
             layoutDirection = if (T.rtl) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+            if (k.dark) {
+                addView(ImageView(this@MainActivity).apply {
+                    setImageResource(R.drawable.phone_background)
+                    scaleType = ImageView.ScaleType.CENTER_CROP
+                    alpha = 0.75f
+                    isClickable = false
+                    isFocusable = false
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                }, FrameLayout.LayoutParams(-1, -1))
+            }
             addView(column, FrameLayout.LayoutParams(-1, -1))
             addView(bar, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM).apply { setMargins(k.dp(14), 0, k.dp(14), k.dp(10)) })
             addView(savedLabel, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { topMargin = k.dp(8) })

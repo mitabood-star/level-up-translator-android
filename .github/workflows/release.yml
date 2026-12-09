@@ -165,4 +165,4 @@ jobs:
           V: ${{ needs.check.outputs.version }}
         run: |
           gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" \
-            --title "LEVEL UP Translator Mobile $V" --generate-notes --verify-tag --draft
+            --title "LEVEL UP Translator Mobile $V" --generate-notes --verify-tag --latest

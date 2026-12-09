@@ -42,27 +42,27 @@ class Kit(val ctx: Context, val dark: Boolean) {
     private val cache = HashMap<String, Typeface>()
 
     // ---- colours (style.css :root and [data-theme="dark"])
-    val bg = if (dark) 0xff080b08.toInt() else 0xfff7f3fa.toInt()
-    val panel = if (dark) 0xff101a10.toInt() else 0xffffffff.toInt()
-    val panel2 = if (dark) 0xff172417.toInt() else 0xfff1eaf6.toInt()
-    val panel3 = if (dark) 0xff203020.toInt() else 0xffe9dff1.toInt()
-    val line = if (dark) 0xff385b25.toInt() else 0xffe3d8ec.toInt()
-    val text = if (dark) 0xfff5fff2.toInt() else 0xff241a31.toInt()
-    val muted = if (dark) 0xffa9b9a4.toInt() else 0xff6f6283.toInt()
-    val pink = if (dark) 0xffaaff00.toInt() else 0xffe0367f.toInt()
-    val orange = if (dark) 0xff43e600.toInt() else 0xfff07a2a.toInt()
+    val bg = if (dark) 0xff08091b.toInt() else 0xfff7f3fa.toInt()
+    val panel = if (dark) 0xff17132f.toInt() else 0xffffffff.toInt()
+    val panel2 = if (dark) 0xff211b40.toInt() else 0xfff1eaf6.toInt()
+    val panel3 = if (dark) 0xff302550.toInt() else 0xffe9dff1.toInt()
+    val line = if (dark) 0xff55418c.toInt() else 0xffe3d8ec.toInt()
+    val text = if (dark) 0xffe8eaf4.toInt() else 0xff241a31.toInt()
+    val muted = if (dark) 0xffb0b4d0.toInt() else 0xff6f6283.toInt()
+    val pink = if (dark) 0xffb52cff.toInt() else 0xff7c3aed.toInt()
+    val orange = if (dark) 0xff3478ff.toInt() else 0xff2563eb.toInt()
     val neon = if (dark) 0xff65f58a.toInt() else 0xff0d9488.toInt()
-    val accentUi = if (dark) 0xffb5ff35.toInt() else 0xffd42e78.toInt()
-    val accentSoft = if (dark) 0x1faaff00 else 0x1ae0367f
-    val stage = if (dark) 0xff050805.toInt() else 0xff0d0915.toInt()
+    val accentUi = if (dark) 0xffc79aff.toInt() else 0xff6d28d9.toInt()
+    val accentSoft = if (dark) 0x1fb52cff else 0x1a7c3aed
+    val stage = if (dark) 0xff050610.toInt() else 0xff0d0915.toInt()
     val ok = if (dark) 0xff65f58a.toInt() else 0xff0f8f6b.toInt()
     val warn = if (dark) 0xffffb35c.toInt() else 0xffc2620a.toInt()
     val err = if (dark) 0xffff7a7a.toInt() else 0xffdc2626.toInt()
 
     /** the read-area boxes (drawn over the dark game picture) */
     val accent = 0xffffd25a.toInt()
-    val sunsetFrom = 0xffaaff00.toInt()
-    val sunsetTo = 0xff46df00.toInt()
+    val sunsetFrom = 0xffb52cff.toInt()
+    val sunsetTo = 0xff3478ff.toInt()
 
     // ---- type: the desktop's Tajawal for right-to-left interfaces, the system's sans for the rest
     private val arabicUi = T.code in listOf("ar", "fa", "ur")
@@ -150,7 +150,7 @@ class Kit(val ctx: Context, val dark: Boolean) {
     /** the desktop's small uppercase label (glance cards, sub-headings) */
     fun label(s: String) = text(s.uppercase(), base - 2.5f, muted, bold).apply { letterSpacing = 0.06f }
 
-    fun badge(s: String, on: Boolean = false) = text(s, base - 2.5f, if (on) Color.BLACK else muted, bold).apply {
+    fun badge(s: String, on: Boolean = false) = text(s, base - 2.5f, if (on) Color.WHITE else muted, bold).apply {
         background = if (on) sunset(999) else round(panel2, 999)
         setPadding(dp(9), dp(3), dp(9), dp(3))
     }
@@ -169,10 +169,10 @@ class Kit(val ctx: Context, val dark: Boolean) {
         gravity = Gravity.CENTER
         minHeight = dp(touch)
         setPadding(dp(18), dp(10), dp(18), dp(10))
-        setTextColor(if (primary) Color.BLACK else if (danger) err else this@Kit.text)
+        setTextColor(if (primary) Color.WHITE else if (danger) err else this@Kit.text)
         background = if (primary) sunset(9) else round(panel2, 9, line)
         if (icon != 0) {
-            setCompoundDrawablesRelativeWithIntrinsicBounds(tinted(icon, if (primary) Color.BLACK else this@Kit.text, 18), null, null, null)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(tinted(icon, if (primary) Color.WHITE else this@Kit.text, 18), null, null, null)
             compoundDrawablePadding = dp(8)
         }
         isClickable = true
